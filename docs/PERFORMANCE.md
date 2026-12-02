@@ -27,7 +27,9 @@ Evidências: `docs/perf/experience-cpu-1.json` e `docs/perf/experience-cpu-4.jso
 
 ## Complexidade e transferência
 
-Na prévia local com o carro do Quaternius e as duas peças do Kenney, os modelos comprimidos e o atlas somaram 52.361 bytes. Os módulos de rua formam dois lotes de instâncias. Nos quadros medidos, a cena de conexão usou 18 draw calls e 6.076 triângulos, e o mapa usou 8 draw calls e 2.466 triângulos. O build manteve o pacote diferido em aproximadamente 219 KiB gzip. Chrome, Firefox e WebKit carregaram os modelos pelo IP interno. No Chrome, a versão procedural também funcionou sem buscar os modelos e simulando indisponibilidade dos arquivos.
+Na primeira variante de modelos, Chrome, Firefox e WebKit carregaram os arquivos pelo IP interno. No Chrome, a versão procedural funcionou sem buscar os modelos, inclusive quando a carga dos arquivos foi interrompida no teste.
+
+Na nova prévia com o SUV e a Terra noturna, os três GLB comprimidos, o atlas de ruas e a textura de 24.512 bytes somam 80.909 bytes. O pacote diferido ficou em cerca de 220 KiB gzip. No Chrome, o SUV usou 18 draw calls e 6.416 triângulos, o mapa 8 draw calls e 2.464 triângulos, e o globo 3 draw calls e 8.320 triângulos nos quadros comparados em desktop e mobile emulado. Os testes de ciclo de vida, pulso e movimento reduzido passaram nos dois formatos.
 
 Nos onze pontos de progresso capturados em desktop, 390×844 e 360×800, o maior valor observado foi 28 draw calls e 11.236 triângulos. O contador registrou três texturas. Esses valores estão abaixo dos tetos geométricos do protótipo, mas a quantidade de texturas não mede bytes de VRAM; memória GPU em MB não foi quantificada.
 

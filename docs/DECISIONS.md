@@ -18,8 +18,8 @@
 ## Fronteira desta entrega local
 
 - Gate de assets finais depende de medição em equipamento e celulares reais. Entrega avança até protótipo procedural executável, sem declarar V1 final ou esse gate aprovado. A estrutura comercial foi preparada para tornar a cópia local revisável, sem liberar produção.
-- Mapa é fictício. A prévia combina peças modulares de rua do Kenney com o cenário existente. O globo usa contornos estilizados autorais, sem OSM, Natural Earth ou NASA. São Paulo é a posição conceitual do marcador (-46.63, -23.55), sem dado de cobertura ou cidade-base confirmada.
-- A variante de comparação usa um carro provisório do Quaternius e duas peças de rua do Kenney, ambos CC0. Os GLB comprimidos e um atlas compartilhado somam 52.361 bytes. O parâmetro `?modelos=procedurais` recupera a versão anterior para comparação.
+- O mapa fictício combina peças modulares de rua do Kenney com o cenário existente. A Terra noturna usa os continentes e as cidades do Natural Earth em domínio público. São Paulo é a posição conceitual do marcador (-46.63, -23.55), sem dado de cobertura ou cidade-base confirmada.
+- A prévia usa o SUV do Quaternius e duas peças de rua do Kenney, ambos CC0. Os GLB comprimidos, o atlas compartilhado e a textura noturna somam 80.909 bytes. O parâmetro `?modelos=procedurais` abre a variante de comparação em WebGL.
 - Iluminação RoomEnvironment e shaders locais; sem modelos baixados ou recursos de CDN. Fallbacks capturados da própria cena serão gerados pelo pipeline.
 - Em 02/12/2026, adotamos vermelho para distinguir a posição atual do traçado verde na cena do mapa. O halo pulsa lentamente com o mapa visível. Pausa, modo estático e movimento reduzido mostram o quadro fixo, e as demais cenas renderizam conforme a rolagem.
 - Tiers provisórios usam limites conservadores e medição direta. detect-gpu está instalado, mas seus benchmarks ainda não foram incorporados; não há requisição externa e não se afirma classificação validada de GPU. Tier 3 não é habilitado nesta cópia.

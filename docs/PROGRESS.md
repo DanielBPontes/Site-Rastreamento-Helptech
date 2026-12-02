@@ -40,3 +40,8 @@
 
 - A variante local incorpora o carro `NormalCar1` do Quaternius e dois módulos de rua do Kenney. O traçado verde segue o centro das ruas e o ponto vermelho conserva o pulso. O mapa reutiliza as peças em dois lotes, com textura compartilhada. `?modelos=procedurais` abre a comparação.
 - O build estático foi servido no Wi-Fi interno em `192.168.87.80:4173`. A regra ativa do Windows permite TCP 4173 para a sub-rede `192.168.87.0/24`, com programa, IP e interface delimitados. HTTP e WebGL foram verificados a partir do computador que hospeda a prévia pelo IP de rede. Acesso a partir de outro dispositivo ainda não foi medido.
+
+## Revisão do carro e do globo
+
+- O usuário confirmou o acesso à prévia pela rede. O sedã deu lugar a um SUV do Quaternius. O globo agora mostra a Terra noturna com costas do Natural Earth e luzes estilizadas. As transições, o traçado verde e o ponto vermelho foram preservados.
+- O disco C: ficou sem espaço. O novo build estático foi validado em `D:/HelpTech-Preview-Temp/suv-globe` e passou a servir a mesma porta interna. O build anterior ficou em `D:/HelpTech-Preview-Temp/build-anterior`.

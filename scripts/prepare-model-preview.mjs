@@ -6,7 +6,7 @@ const target = new URL('../public/assets/provisional/model-preview/', import.met
 await mkdir(new URL('Textures/', target), { recursive: true });
 
 let transferBytes = 0;
-for (const name of ['quaternius-car', 'road-straight', 'road-crossroad']) {
+for (const name of ['quaternius-suv', 'road-straight', 'road-crossroad']) {
   const bytes = await readFile(new URL(`${name}.glb`, source));
   const compressed = gzipSync(bytes, { level: 9 });
   await writeFile(new URL(`${name}.glb.gz`, target), compressed);

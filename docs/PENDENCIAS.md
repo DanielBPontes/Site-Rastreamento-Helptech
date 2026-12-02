@@ -76,10 +76,11 @@ Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
 - `content.pending.baseCity`: Cidade brasileira escolhida provisoriamente para a demonstração; confirmar cidade-base e geometria.
 - `content.pending.scene03Alternative`: Alternativa não exibida; depende de aprovação jurídica e comprovação de disponibilidade.
 
-## Assets provisórios (30)
+## Assets provisórios (31)
 
+- `public/assets/provisional/earth-night.webp`
 - `public/assets/provisional/model-preview/KENNEY-LICENSE.txt`
-- `public/assets/provisional/model-preview/quaternius-car.glb.gz`
+- `public/assets/provisional/model-preview/quaternius-suv.glb.gz`
 - `public/assets/provisional/model-preview/road-crossroad.glb.gz`
 - `public/assets/provisional/model-preview/road-straight.glb.gz`
 - `public/assets/provisional/model-preview/Textures/colormap.png`

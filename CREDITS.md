@@ -21,14 +21,15 @@ Licença SIL completa acompanha os arquivos em `public/fonts/OFL.txt`. O transco
 
 ## Modelos e ilustrações provisórios
 
-O dispositivo estilizado, a estrutura de linhas, o globo, o símbolo temporário e as versões procedurais do veículo e da malha urbana foram criados por código neste projeto. As peças importadas usadas na prévia local são descritas abaixo. Os modelos continuam provisórios.
+O dispositivo estilizado, a estrutura de linhas, a versão procedural do globo, o símbolo temporário e as versões procedurais do veículo e da malha urbana foram criados por código neste projeto. Os modelos da prévia local continuam provisórios.
 
-Rotas e telemetria do protótipo são fictícias, identificadas como simulação ilustrativa. Nesta etapa não foram incorporados dados OpenStreetMap, Natural Earth ou texturas NASA Black Marble. Esses recursos do pipeline final exigirão atribuição e registro próprios quando forem efetivamente adicionados.
+Rotas e telemetria do protótipo são fictícias e identificadas como simulação ilustrativa. Os dados terrestres do Natural Earth servem apenas à representação visual do planeta.
 
 ## Modelos da prévia local
 
-- **Carro.** `NormalCar1`, do [Cars Pack de Quaternius](https://quaternius.com/packs/cars.html), obtido pelo [GLB publicado no Poly Pizza](https://poly.pizza/m/Cz6yDaUcM9). CC0. A prévia usa uma pintura azul acinzentada e escala adaptada à cena.
+- **Carro.** `SUV`, do [Cars Pack de Quaternius](https://quaternius.com/packs/cars.html), obtido pelo [GLB publicado no Poly Pizza](https://poly.pizza/m/xsMtZhBkxL). CC0. A prévia usa pintura azul acinzentada e escala adaptada à cena.
 - **Mapa fictício.** `road-straight` e `road-crossroad` do [City Kit (Roads) 2.2, publicado por Kenney](https://opengameart.org/content/city-kit-roads). CC0. As duas peças e o atlas compartilhado vêm do kit. A licença fornecida acompanha os arquivos.
+- **Terra noturna.** Textura ilustrativa gerada com os dados [Land 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) e [Populated Places 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-populated-places/) do Natural Earth, em [domínio público](https://www.naturalearthdata.com/about/terms-of-use/). As luzes são estilizadas a partir dos pontos das cidades.
 
 As três geometrias são comprimidas no preparo da prévia. Os modelos importados ficam na pasta provisória. Em WebGL, `?modelos=procedurais` permite comparar o carro e o mapa anteriores.
 

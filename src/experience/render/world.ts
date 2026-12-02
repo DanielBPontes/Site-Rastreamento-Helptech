@@ -127,7 +127,7 @@ function createVehicle(car?: THREE.Group) {
   const framePoints: number[] = [];
   const sides = [-0.85, 0.85];
   const profile = paint
-    ? [[-2.35, -0.7], [-2.42, -0.32], [-1.7, -0.13], [-0.9, 0.57], [0.66, 0.59], [1.57, -0.13], [2.37, -0.27], [2.4, -0.7], [-2.35, -0.7]]
+    ? [[-2.35, -0.65], [-2.35, -0.08], [-1.22, 0.04], [-0.52, 0.86], [1.78, 0.86], [2.37, 0.29], [2.42, -0.64], [-2.35, -0.65]]
     : [[-2.35, -0.4], [-2.4, 0.05], [-1.35, 0.4], [-0.83, 1.05], [0.65, 1.12], [1.35, 0.38], [2.4, 0.05], [2.35, -0.4], [-2.35, -0.4]];
   for (const z of sides) for (let i = 0; i < profile.length - 1; i++) framePoints.push(...profile[i]!, z, ...profile[i + 1]!, z);
   for (const x of [-1.3, 0, 1.3]) framePoints.push(x, 0.1, -0.85, x, 0.1, 0.85);
@@ -262,8 +262,7 @@ function insidePolygon(lon: number, lat: number, polygon: readonly GeoPoint[]): 
   return inside;
 }
 
-function createGlobe(): THREE.Group {
-  const group = new THREE.Group();
+function addProceduralGlobeSurface(group: THREE.Group): void {
   const ocean = standard(0x041017, 0.94, 0.1);
   ocean.envMapIntensity = 0.2;
   mesh(new THREE.SphereGeometry(2.05, 64, 40), ocean, group);
@@ -292,13 +291,60 @@ function createGlobe(): THREE.Group {
   const pointsMaterial = new THREE.PointsMaterial({ color: 0x9bb78f, size: 0.018, transparent: true, opacity: 0.65, sizeAttenuation: true, depthWrite: false });
   pointsMaterial.userData.baseOpacity = 0.65;
   group.add(new THREE.Points(pointsGeometry, pointsMaterial));
+}
 
+function addNightGlobeSurface(group: THREE.Group, atlas: THREE.Texture): void {
+  atlas.colorSpace = THREE.SRGBColorSpace;
+  atlas.wrapS = THREE.RepeatWrapping;
+  const material = new THREE.ShaderMaterial({
+    uniforms: { uMap: { value: atlas }, uOpacity: { value: 1 } },
+    vertexShader: `
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vec4 p = modelViewMatrix * vec4(position, 1.0);
+        vUv = uv;
+        vNormal = normalize(normalMatrix * normal);
+        vView = -p.xyz;
+        gl_Position = projectionMatrix * p;
+      }`,
+    fragmentShader: `
+      uniform sampler2D uMap;
+      uniform float uOpacity;
+      varying vec2 vUv;
+      varying vec3 vNormal;
+      varying vec3 vView;
+      void main() {
+        vec3 normal = normalize(vNormal);
+        vec3 key = normalize(vec3(-0.76, 0.59, 0.62));
+        float light = smoothstep(-0.58, 0.84, dot(normal, key));
+        float limb = pow(1.0 - max(dot(normal, normalize(vView)), 0.0), 3.5);
+        vec3 color = texture2D(uMap, vUv).rgb * mix(0.40, 1.25, light);
+        color += vec3(0.020, 0.071, 0.104) * limb * mix(0.14, 0.60, light);
+        gl_FragColor = vec4(color, uOpacity);
+        #include <colorspace_fragment>
+      }`,
+    transparent: true,
+  });
+  // The atlas starts at −180°. Greenwich then aligns with the same pointOnSphere convention as the marker.
+  const surface = new THREE.SphereGeometry(2.05, 64, 40).rotateY(-Math.PI / 2);
+  mesh(surface, material, group);
+}
+
+function createGlobe(atlas?: THREE.Texture): THREE.Group {
+  const group = new THREE.Group();
+  if (atlas) addNightGlobeSurface(group, atlas);
+  else addProceduralGlobeSurface(group);
+
+  const atmosphereOpacity = atlas ? 0.26 : 0.14;
   const atmosphere = new THREE.ShaderMaterial({
-    uniforms: { uColor: { value: new THREE.Color(SIGNAL) }, uOpacity: { value: 0.14 } },
+    uniforms: { uColor: { value: new THREE.Color(atlas ? 0x6dacc9 : SIGNAL) }, uOpacity: { value: atmosphereOpacity } },
     vertexShader: 'varying vec3 vNormal; varying vec3 vView; void main(){ vec4 p=modelViewMatrix*vec4(position,1.0); vNormal=normalize(normalMatrix*normal); vView=normalize(-p.xyz); gl_Position=projectionMatrix*p; }',
     fragmentShader: 'uniform vec3 uColor; uniform float uOpacity; varying vec3 vNormal; varying vec3 vView; void main(){ float edge=pow(1.0-abs(dot(normalize(vNormal),normalize(vView))),3.0); gl_FragColor=vec4(uColor,edge*uOpacity); }',
     transparent: true, side: THREE.BackSide, depthWrite: false, blending: THREE.AdditiveBlending,
   });
+  atmosphere.userData.baseOpacity = atmosphereOpacity;
   mesh(new THREE.SphereGeometry(2.12, 48, 32), atmosphere, group);
   const marker = mesh(new THREE.SphereGeometry(0.055, 16, 12), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true }), group);
   marker.position.copy(pointOnSphere(-46.63, -23.55, 2.1));
@@ -328,7 +374,7 @@ function fade(group: THREE.Object3D, opacity: number): void {
       material.opacity = base * opacity;
       material.transparent = true;
       material.depthWrite = material.opacity > 0.98;
-      if (material instanceof THREE.ShaderMaterial && material.uniforms.uOpacity) material.uniforms.uOpacity.value = 0.14 * opacity;
+      if (material instanceof THREE.ShaderMaterial && material.uniforms.uOpacity) material.uniforms.uOpacity.value = material.opacity;
     }
   });
 }
@@ -350,7 +396,7 @@ export type RenderStats = {
   dpr: number;
   zoomLog: number;
   renderer: string;
-  modelPreview: { car: boolean; roads: boolean };
+  modelPreview: { car: boolean; roads: boolean; globe: boolean };
 };
 
 export type WorldRenderer = {
@@ -400,7 +446,7 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
   const vehicle = createVehicle(models.car);
   const roads = createRoadGrid(models);
   const city = createCity(roads);
-  const globe = createGlobe();
+  const globe = createGlobe(models.globeMap);
   const brand = createBrand();
   world.add(device, vehicle.group, city.group, globe, brand);
   const contactTexture = shadowTexture();
@@ -529,7 +575,7 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
       frameTimes: [...frameTimes], renderTimes: [...renderTimes], meanFrameMs: mean,
       p95FrameMs: sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))]! : null,
       mode: 'webgl', tier, dpr: renderer.getPixelRatio(), zoomLog: zoom.zoomLog, renderer: rendererName,
-      modelPreview: { car: vehicle.usesPreviewCar, roads: Boolean(roads) },
+      modelPreview: { car: vehicle.usesPreviewCar, roads: Boolean(roads), globe: Boolean(models.globeMap) },
     };
   }
 
@@ -564,7 +610,8 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
         }
       };
       scene.traverse(collect);
-      for (const model of Object.values(models)) model?.traverse(collect);
+      for (const model of [models.car, models.straightRoad, models.crossroads]) model?.traverse(collect);
+      if (models.globeMap) textures.add(models.globeMap);
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
       textures.forEach((texture) => {
