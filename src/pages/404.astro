@@ -1,0 +1,8 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/site.json';
+---
+<Layout title={`Página não encontrada | ${content.brand.name.value}`} description="Encontre seu caminho de volta ao site da HelpTech Rastreamento." noindex={true}>
+  <div class="page-shell missing-page"><p class="error-code" aria-label="Erro 404">404</p><header class="page-heading"><h1>Vamos encontrar<br />outro caminho.</h1><p>Esta página não foi encontrada. Você pode voltar ao início ou conversar com a equipe.</p></header><div class="missing-actions"><a class="button" href="/">Voltar ao início</a><a class="button-secondary" href="/contato/">Ir para contato</a></div></div>
+</Layout>
+<style>.error-code{font-size:.875rem;color:var(--color-text-muted);letter-spacing:.2em;}.missing-page{min-height:75svh;}.missing-actions{display:flex;flex-wrap:wrap;gap:1rem;}</style>

@@ -1,0 +1,81 @@
+{
+  "brand": {
+    "wordmark": { "value": "helptech", "status": "provisorio", "nota": "Aprovar composição tipográfica provisória ou enviar logotipo." },
+    "descriptor": { "value": "RASTREAMENTO", "status": "provisorio", "nota": "Aprovar descritor da marca." },
+    "name": { "value": "HelpTech Rastreamento", "status": "provisorio", "nota": "Confirmar nome comercial e enviar logotipo e identidade visual." },
+    "tagline": { "value": "Conectado ao que importa.", "status": "provisorio", "nota": "Aprovar assinatura comercial." },
+    "alternativeTagline": { "value": "Seu veículo. Sua tranquilidade.", "status": "provisorio", "nota": "Alternativa de assinatura, sujeita à aprovação comercial e jurídica." },
+    "description": { "value": "Conheça a proposta de rastreamento veicular da HelpTech. Converse sobre seu veículo ou sua frota e consulte as condições disponíveis.", "status": "provisorio", "nota": "Aprovar descrição da solução e validar informações comerciais." }
+  },
+  "scenes": [
+    { "id": "dispositivo", "title": { "value": "Pequeno no tamanho. Gigante na proteção.", "status": "provisorio", "nota": "Aprovar frase e representação do rastreador." }, "body": { "value": "Tudo começa com uma conexão.", "status": "provisorio", "nota": "Aprovar texto narrativo; não constitui especificação do aparelho." } },
+    { "id": "veiculo", "title": { "value": "Tecnologia integrada à sua segurança.", "status": "provisorio", "nota": "Aprovar texto e demonstração conceitual, sem indicação de instalação real." }, "body": { "value": "Uma nova perspectiva sobre o que acompanha você.", "status": "provisorio", "nota": "Aprovar texto narrativo." } },
+    { "id": "conexao", "title": { "value": "Seu veículo. Conectado a você.", "status": "provisorio", "nota": "Alternativa segura do briefing; funcionalidades ainda não fornecidas." }, "body": { "value": "Uma representação ilustrativa da conexão entre você e seu veículo.", "status": "provisorio", "nota": "Aprovar texto; não promete disponibilidade de sinal." } },
+    { "id": "mapa", "title": { "value": "Saiba onde está. Onde esteve. Para onde vai.", "status": "provisorio", "nota": "Confirmar funcionalidades de posição, histórico e direção antes de publicar." }, "body": { "value": "Um percurso fictício. Uma forma de enxergar o caminho.", "status": "provisorio", "nota": "A visualização é apenas demonstração e não comprova recurso do produto." } },
+    { "id": "planeta", "title": { "value": "Distância não precisa significar falta de controle.", "status": "provisorio", "nota": "Aprovar frase; globo é metáfora, sem promessa de cobertura." }, "body": { "value": "Uma perspectiva maior sobre o que importa para você.", "status": "provisorio", "nota": "Metáfora visual de conectividade, não de cobertura geográfica." } },
+    { "id": "marca", "title": { "value": "Conectado ao que importa.", "status": "provisorio", "nota": "Aprovar assinatura e identidade da marca." }, "body": { "value": "Seu próximo caminho começa com uma conversa.", "status": "provisorio", "nota": "Confirmar canal de atendimento antes da publicação." } }
+  ],
+  "solution": {
+    "title": { "value": "Mais perto do seu veículo.", "status": "provisorio", "nota": "Aprovar título comercial." },
+    "body": { "value": "Cada pessoa e cada operação têm uma necessidade. Conheça a proposta da HelpTech e converse sobre a solução que faz sentido para o seu dia a dia.", "status": "provisorio", "nota": "Descrição neutra, aguardando catálogo de funcionalidades confirmadas." }
+  },
+  "audience": {
+    "personalTitle": { "value": "Para o seu caminho.", "status": "provisorio", "nota": "Aprovar posicionamento para pessoa física." },
+    "personalBody": { "value": "Conte sobre seu veículo, sua rotina e o que você procura. A equipe poderá apresentar as condições disponíveis para o seu perfil.", "status": "provisorio", "nota": "Confirmar processo de atendimento e condições comerciais." },
+    "businessTitle": { "value": "Para a sua operação.", "status": "provisorio", "nota": "Aprovar posicionamento para empresas e frotas." },
+    "businessBody": { "value": "Sua operação merece uma conversa dedicada. Compartilhe o perfil da frota e as necessidades da sua empresa para avaliar a proposta.", "status": "provisorio", "nota": "Confirmar oferta para frotas e funcionalidades disponíveis." }
+  },
+  "plans": {
+    "title": { "value": "Planos sob consulta.", "status": "provisorio", "nota": "Enviar planos, condições, preços aprovados ou instrução para não publicar valores." },
+    "body": { "value": "Comece pelo que você precisa. Informe se procura uma solução para seu veículo ou para a sua empresa e solicite uma proposta.", "status": "provisorio", "nota": "Aprovar processo comercial e configurar recebimento de propostas." }
+  },
+  "contact": {
+    "title": { "value": "Vamos conversar sobre o seu próximo caminho.", "status": "provisorio", "nota": "Aprovar chamada de contato e configurar canais comerciais." },
+    "body": { "value": "Conte um pouco sobre você e sobre o que procura. Assim, a conversa começa com o que importa.", "status": "provisorio", "nota": "Confirmar procedimento de atendimento." },
+    "unconfigured": { "value": "Esta é uma demonstração local. O canal de atendimento ainda não foi configurado e nenhum dado será enviado.", "status": "confirmado" },
+    "whatsapp": { "value": "", "status": "provisorio", "nota": "Enviar número oficial do WhatsApp com DDI e DDD." },
+    "whatsappMessage": { "value": "Olá! Gostaria de conhecer a proposta da HelpTech Rastreamento.", "status": "provisorio", "nota": "Aprovar mensagem inicial do WhatsApp." },
+    "platformUrl": { "value": "", "status": "provisorio", "nota": "Enviar URL oficial da plataforma ou confirmar omissão do acesso." },
+    "address": { "value": "", "status": "provisorio", "nota": "Enviar endereço comercial aprovado para publicação, se aplicável." },
+    "phone": { "value": "", "status": "provisorio", "nota": "Enviar telefone público de atendimento, se aplicável." }
+  },
+  "faq": [
+    { "question": { "value": "Como conhecer os planos?", "status": "provisorio", "nota": "Aprovar pergunta frequente." }, "answer": { "value": "Os planos estão sob consulta. Conte sobre seu veículo ou sua frota para solicitar uma proposta com as condições disponíveis.", "status": "provisorio", "nota": "Confirmar processo de proposta e condições comerciais." } },
+    { "question": { "value": "Posso conversar sobre uma frota?", "status": "provisorio", "nota": "Confirmar público empresarial." }, "answer": { "value": "Sim. Selecione Empresa no formulário e informe o número de veículos para contextualizar a sua solicitação. A proposta depende da avaliação das suas necessidades.", "status": "provisorio", "nota": "Confirmar atendimento a frotas e aprovar resposta." } },
+    { "question": { "value": "As imagens mostram um veículo real?", "status": "confirmado" }, "answer": { "value": "Não. A experiência usa um veículo genérico e um percurso fictício. As imagens são uma simulação ilustrativa e não indicam onde um rastreador é instalado.", "status": "confirmado" } },
+    { "question": { "value": "O globo representa a área de cobertura?", "status": "confirmado" }, "answer": { "value": "Não. O planeta é uma metáfora visual de conectividade. A cobertura e as funcionalidades da solução devem ser confirmadas diretamente com a HelpTech.", "status": "confirmado" } },
+    { "question": { "value": "Como recebo uma proposta?", "status": "provisorio", "nota": "Configurar destino e aprovar processo de contato." }, "answer": { "value": "Use o formulário ou o WhatsApp quando os canais oficiais estiverem disponíveis. Nesta versão local, o site informa se o canal de envio ainda não foi configurado.", "status": "provisorio", "nota": "Revisar após configuração dos canais comerciais." } }
+  ],
+  "legal": {
+    "contactConsent": { "value": "Autorizo o contato da HelpTech sobre esta solicitação. Li o aviso de", "status": "provisorio", "nota": "Aprovar texto de consentimento e política antes de ativar atendimento." },
+    "privacyTitle": { "value": "Privacidade", "status": "provisorio", "nota": "Enviar política de privacidade aprovada e identificação do controlador." },
+    "privacyBody": { "value": "A política de privacidade desta solução está em preparação. Antes de ativar o recebimento de solicitações, a HelpTech precisa informar o controlador dos dados, as finalidades do tratamento, os prazos de retenção, os canais de exercício de direitos e os fornecedores envolvidos. Este texto é uma indicação de pendência e não substitui uma política aprovada.", "status": "provisorio", "nota": "Aprovação jurídica e política definitiva pendentes; bloqueia produção." },
+    "termsTitle": { "value": "Termos de uso", "status": "provisorio", "nota": "Enviar termos de uso aprovados." },
+    "termsBody": { "value": "Os termos de uso estão em preparação. As condições de contratação, responsabilidades, limites dos serviços e regras de utilização devem ser fornecidas e aprovadas pela HelpTech antes da publicação. A experiência visual desta demonstração não constitui oferta, garantia ou especificação técnica do produto.", "status": "provisorio", "nota": "Aprovação jurídica e termos definitivos pendentes; bloqueia produção." },
+    "companyName": { "value": "", "status": "provisorio", "nota": "Enviar razão social." },
+    "cnpj": { "value": "", "status": "provisorio", "nota": "Enviar CNPJ para identificação institucional." }
+  },
+  "ui": {
+    "finalCta": { "value": "Conversar sobre meu veículo", "status": "provisorio", "nota": "Aprovar chamada de contato comercial." },
+    "leadIntro": { "value": "Olá! Gostaria de uma proposta da HelpTech Rastreamento.", "status": "provisorio", "nota": "Aprovar mensagem gerada pelo formulário para WhatsApp." },
+    "footerTagline": { "value": "Uma nova perspectiva sobre o que importa.", "status": "provisorio", "nota": "Aprovar assinatura de rodapé." },
+    "experienceTitle": { "value": "Uma nova perspectiva.", "status": "provisorio", "nota": "Aprovar título da experiência." },
+    "faqHeading": { "value": "Um pouco mais de clareza.", "status": "provisorio", "nota": "Aprovar título da seção de perguntas frequentes." },
+    "metaTitle": { "value": "HelpTech Rastreamento — conectado ao que importa", "status": "provisorio", "nota": "Confirmar nome comercial e aprovar título SEO." },
+    "metaDescription": { "value": "Conheça a proposta de rastreamento veicular da HelpTech e converse sobre seu veículo ou sua frota.", "status": "provisorio", "nota": "Aprovar descrição SEO com dados comerciais confirmados." }
+  },
+  "assetApprovals": {
+    "symbol": { "value": "src/components/Brand.astro e public/favicon.svg", "status": "provisorio", "nota": "Símbolo HT autoral provisório, sem logotipo oficial fornecido." },
+    "geometry": { "value": "src/experience/render/world.ts", "status": "provisorio", "nota": "Rastreador, veículo, mapa e globo procedurais são estudos; exigem aprovação e gate de desempenho antes de assets finais." }
+  },
+  "pending": {
+    "domain": { "value": "", "status": "provisorio", "nota": "Confirmar domínio de produção para canonical, sitemap e dados estruturados." },
+    "brandAssets": { "value": "", "status": "provisorio", "nota": "Enviar logotipo, cores oficiais e licenças de tipografia, ou aprovar a identidade provisória." },
+    "product": { "value": "", "status": "provisorio", "nota": "Enviar fotos, dimensões e nível de detalhe permitido para o rastreador." },
+    "features": { "value": "", "status": "provisorio", "nota": "Enviar lista de funcionalidades confirmadas e tecnologia de comunicação, se publicável." },
+    "coverage": { "value": "", "status": "provisorio", "nota": "Enviar informação de cobertura aprovada, sem inferir a partir da metáfora do globo." },
+    "leadDestination": { "value": "", "status": "provisorio", "nota": "Configurar destino de leads e aprovar o fluxo de tratamento de dados antes de ativar envios." },
+    "baseCity": { "value": "São Paulo", "status": "provisorio", "nota": "Cidade brasileira escolhida provisoriamente para a demonstração; confirmar cidade-base e geometria." },
+    "scene03Alternative": { "value": "Seu veículo. Sempre conectado.", "status": "provisorio", "nota": "Alternativa não exibida; depende de aprovação jurídica e comprovação de disponibilidade." }
+  }
+}

@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/site.json';
+---
+<Layout title={`Empresas | ${content.brand.name.value}`} description={content.audience.businessBody.value}>
+  <div class="page-shell">
+    <header class="page-heading"><h1>{content.audience.businessTitle.value}</h1><p>{content.audience.businessBody.value}</p></header>
+    <section class="business-section" aria-labelledby="business-heading">
+      <div class="fleet-illustration" aria-hidden="true"><div class="fleet-line"></div><span class="vehicle v1"></span><span class="vehicle v2"></span><span class="vehicle v3"></span><span class="vehicle v4"></span></div>
+      <div class="prose"><h2 id="business-heading">{content.solution.title.value}</h2><p>{content.solution.body.value}</p><a class="button" href="/contato/?perfil=empresa#contato-proposta">Conversar sobre minha frota</a><p class="illustrative">Simulação ilustrativa</p></div>
+    </section>
+  </div>
+</Layout>
+<style>
+  .business-section{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;border-top:1px solid var(--color-line);padding-top:3rem;}
+  .fleet-illustration{position:relative;aspect-ratio:1.2;border:1px solid var(--color-line);border-radius:1rem;background:#0c1b22;overflow:hidden;}
+  .fleet-line{position:absolute;left:20%;right:20%;top:25%;bottom:25%;border:1px solid #77955b;border-radius:1rem;}
+  .vehicle{position:absolute;width:18%;height:11%;border-radius:22% 30% 30% 22%;background:#344a55;box-shadow:inset 0 0 0 1px #6b838f;}
+  .vehicle::after{content:'';position:absolute;left:32%;right:25%;top:8%;bottom:8%;border-radius:20%;background:#14272f;border:1px solid #789d5d;}
+  .v1{left:12%;top:20%;}.v2{right:12%;top:20%;}.v3{left:12%;bottom:20%;}.v4{right:12%;bottom:20%;}
+  .illustrative{color:var(--color-text-muted);font-size:.875rem;margin-top:1.5rem;}
+  @media(max-width:760px){.business-section{grid-template-columns:1fr;gap:2rem;}.fleet-illustration{max-width:500px;width:100%;}}
+</style>

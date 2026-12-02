@@ -1,0 +1,22 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/site.json';
+---
+<Layout title={`Design system | ${content.brand.name.value}`} description="Referência interna de componentes e tokens da demonstração." noindex={true}>
+  <div class="page-shell design-system">
+    <header class="page-heading"><h1>Design system.</h1><p>Referência interna. Identidade visual provisória, sujeita à aprovação da HelpTech.</p></header>
+    <section aria-labelledby="palette-title"><h2 id="palette-title">Paleta</h2><div class="swatches">{['night','matter','line','text','text-muted','signal'].map((token) => <div><span class={`swatch swatch-${token}`}></span><code>--color-{token}</code></div>)}</div></section>
+    <section aria-labelledby="type-title"><h2 id="type-title">Tipografia</h2><p class="type-display">Conectado ao que importa.</p><p>Uma família. Texto claro. Espaço para respirar.</p><p class="tabular">Dados tabulares: 0123456789</p></section>
+    <section aria-labelledby="buttons-title"><h2 id="buttons-title">Ações</h2><div class="button-row"><a class="button" href="/planos/">Ver planos</a><a class="button-secondary" href="/contato/">Receber uma proposta</a><a class="sample-link" href="/perguntas-frequentes/">Tirar dúvidas</a></div></section>
+    <section aria-labelledby="badges-title"><h2 id="badges-title">Selos</h2><div class="badge-row"><span class="sample-badge">Simulação ilustrativa</span><span class="sample-badge provisional">PROVISÓRIO</span></div></section>
+    <section aria-labelledby="faq-title"><h2 id="faq-title">Perguntas</h2><details><summary>{content.faq[0].question.value}</summary><p>{content.faq[0].answer.value}</p></details></section>
+    <section aria-labelledby="form-title"><h2 id="form-title">Formulário</h2><p>Rótulos visíveis, validação associada aos campos e consentimento desmarcado por padrão.</p><a class="button-secondary" href="/contato/">Ver formulário completo</a></section>
+  </div>
+</Layout>
+<style>
+  .design-system section{border-top:1px solid var(--color-line);padding:2rem 0 3rem;}.design-system h2{font-size:1.5rem;margin:0 0 1.5rem;}
+  .swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;}.swatch{display:block;aspect-ratio:1.5;border:1px solid #60717a;border-radius:6px;margin-bottom:.8rem;}.swatch-night{background:var(--color-night);}.swatch-matter{background:var(--color-matter);}.swatch-line{background:var(--color-line);}.swatch-text{background:var(--color-text);}.swatch-text-muted{background:var(--color-text-muted);}.swatch-signal{background:var(--color-signal);}
+  code{font-size:.875rem;overflow-wrap:anywhere;}.type-display{font-size:clamp(2rem,5vw,4rem);letter-spacing:-.045em;line-height:1.1;font-weight:650;max-width:14ch;}.tabular{font-variant-numeric:tabular-nums;}.button-row,.badge-row{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;}.sample-link{text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;}.sample-badge{font-size:.8125rem;border:1px solid #60717a;border-radius:100px;padding:.6rem .9rem;color:var(--color-text-muted);}.provisional{border-color:var(--color-signal);color:var(--color-signal);}
+  summary{cursor:pointer;min-height:44px;padding:.7rem 0;font-size:1.1rem;}details p{color:var(--color-text-muted);max-width:65ch;line-height:1.7;}
+  @media(max-width:760px){.swatches{grid-template-columns:repeat(3,1fr);}}
+</style>

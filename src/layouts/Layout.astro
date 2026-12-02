@@ -1,0 +1,47 @@
+---
+import '../config/theme.css';
+import Brand from '../components/Brand.astro';
+import { site } from '../config/site';
+import content from '../content/site.json';
+interface Props { title?: string; description?: string; noindex?: boolean; }
+const { title = content.ui.metaTitle.value, description = content.ui.metaDescription.value, noindex = false } = Astro.props;
+const domain = import.meta.env.PUBLIC_SITE_URL;
+const canonical = domain ? new URL(Astro.url.pathname, domain).href : undefined;
+const provisional = import.meta.env.PUBLIC_SHOW_PROVISIONAL !== 'false';
+const schema = { '@context': 'https://schema.org', '@graph': [ { '@type': 'Organization', name: site.name, ...(domain ? {url: domain} : {}) }, { '@type': 'WebSite', name: site.name, inLanguage: 'pt-BR', ...(domain ? {url: domain} : {}) } ] };
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title><meta name="description" content={description}/>
+    <meta name="theme-color" content="#071318"/>
+    {(noindex || !domain) && <meta name="robots" content="noindex, nofollow"/>}
+    {canonical && <link rel="canonical" href={canonical}/>}
+    <meta property="og:type" content="website"/><meta property="og:locale" content="pt_BR"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/>
+    {domain && <meta property="og:image" content={new URL('/assets/provisional/og.webp', domain).href}/>}
+    <meta name="twitter:card" content="summary_large_image"/>
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}/>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link rel="preload" href="/fonts/mona-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
+  </head>
+  <body>
+    <a class="skip-link" href={Astro.url.pathname === '/' ? '#planos' : '#conteudo'}>Pular a animação</a>
+    <header class="site-header">
+      <Brand/>
+      <nav class="header-nav" aria-label="Navegação principal">
+        <a class="desktop-link" href="/empresas">Para empresas</a>
+        <a href="/planos">Ver planos</a>
+        {site.platformUrl && <a href={site.platformUrl} rel="noopener noreferrer">Entrar na plataforma</a>}
+        <a class="button header-contact" href="/contato"><span class="desktop-label">Vamos conversar</span><span class="mobile-label">Contato</span></a>
+      </nav>
+    </header>
+    <main id="conteudo"><slot/></main>
+    <footer class="site-footer">
+      <div class="footer-main"><div><Brand/><p class="footer-note">{content.ui.footerTagline.value}</p>{provisional && <span class="provisional-badge">PROVISÓRIO · PRÉVIA LOCAL</span>}</div>
+        <nav class="footer-links" aria-label="Rodapé"><a href="/planos">Planos</a><a href="/empresas">Empresas</a><a href="/perguntas-frequentes">Dúvidas</a><a href="/contato">Contato</a></nav>
+      </div>
+      <div class="footer-bottom"><span>© {new Date().getFullYear()} {site.name}.</span><div class="footer-links"><a href="/privacidade">Privacidade</a><a href="/termos">Termos de uso</a></div></div>
+    </footer>
+  </body>
+</html>

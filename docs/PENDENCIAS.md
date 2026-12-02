@@ -1,0 +1,105 @@
+# Pendências da HelpTech
+
+Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
+
+- Logotipo e paleta oficiais; aprovação da tipografia.
+- Fotos e dimensões do rastreador e nível de fidelidade autorizado.
+- Funcionalidades confirmadas, planos e condições comerciais.
+- WhatsApp oficial, URL da plataforma e destino dos leads.
+- Razão social, CNPJ e textos jurídicos aprovados.
+- Domínio definitivo, cidade-base e opção de analytics.
+- Validar desempenho em hardware e aparelhos móveis reais antes de assets finais.
+
+## Conteúdo provisório (63)
+
+- `content.brand.wordmark`: Aprovar composição tipográfica provisória ou enviar logotipo.
+- `content.brand.descriptor`: Aprovar descritor da marca.
+- `content.brand.name`: Confirmar nome comercial e enviar logotipo e identidade visual.
+- `content.brand.tagline`: Aprovar assinatura comercial.
+- `content.brand.alternativeTagline`: Alternativa de assinatura, sujeita à aprovação comercial e jurídica.
+- `content.brand.description`: Aprovar descrição da solução e validar informações comerciais.
+- `content.scenes.0.title`: Aprovar frase e representação do rastreador.
+- `content.scenes.0.body`: Aprovar texto narrativo; não constitui especificação do aparelho.
+- `content.scenes.1.title`: Aprovar texto e demonstração conceitual, sem indicação de instalação real.
+- `content.scenes.1.body`: Aprovar texto narrativo.
+- `content.scenes.2.title`: Alternativa segura do briefing; funcionalidades ainda não fornecidas.
+- `content.scenes.2.body`: Aprovar texto; não promete disponibilidade de sinal.
+- `content.scenes.3.title`: Confirmar funcionalidades de posição, histórico e direção antes de publicar.
+- `content.scenes.3.body`: A visualização é apenas demonstração e não comprova recurso do produto.
+- `content.scenes.4.title`: Aprovar frase; globo é metáfora, sem promessa de cobertura.
+- `content.scenes.4.body`: Metáfora visual de conectividade, não de cobertura geográfica.
+- `content.scenes.5.title`: Aprovar assinatura e identidade da marca.
+- `content.scenes.5.body`: Confirmar canal de atendimento antes da publicação.
+- `content.solution.title`: Aprovar título comercial.
+- `content.solution.body`: Descrição neutra, aguardando catálogo de funcionalidades confirmadas.
+- `content.audience.personalTitle`: Aprovar posicionamento para pessoa física.
+- `content.audience.personalBody`: Confirmar processo de atendimento e condições comerciais.
+- `content.audience.businessTitle`: Aprovar posicionamento para empresas e frotas.
+- `content.audience.businessBody`: Confirmar oferta para frotas e funcionalidades disponíveis.
+- `content.plans.title`: Enviar planos, condições, preços aprovados ou instrução para não publicar valores.
+- `content.plans.body`: Aprovar processo comercial e configurar recebimento de propostas.
+- `content.contact.title`: Aprovar chamada de contato e configurar canais comerciais.
+- `content.contact.body`: Confirmar procedimento de atendimento.
+- `content.contact.whatsapp`: Enviar número oficial do WhatsApp com DDI e DDD.
+- `content.contact.whatsappMessage`: Aprovar mensagem inicial do WhatsApp.
+- `content.contact.platformUrl`: Enviar URL oficial da plataforma ou confirmar omissão do acesso.
+- `content.contact.address`: Enviar endereço comercial aprovado para publicação, se aplicável.
+- `content.contact.phone`: Enviar telefone público de atendimento, se aplicável.
+- `content.faq.0.question`: Aprovar pergunta frequente.
+- `content.faq.0.answer`: Confirmar processo de proposta e condições comerciais.
+- `content.faq.1.question`: Confirmar público empresarial.
+- `content.faq.1.answer`: Confirmar atendimento a frotas e aprovar resposta.
+- `content.faq.4.question`: Configurar destino e aprovar processo de contato.
+- `content.faq.4.answer`: Revisar após configuração dos canais comerciais.
+- `content.legal.contactConsent`: Aprovar texto de consentimento e política antes de ativar atendimento.
+- `content.legal.privacyTitle`: Enviar política de privacidade aprovada e identificação do controlador.
+- `content.legal.privacyBody`: Aprovação jurídica e política definitiva pendentes; bloqueia produção.
+- `content.legal.termsTitle`: Enviar termos de uso aprovados.
+- `content.legal.termsBody`: Aprovação jurídica e termos definitivos pendentes; bloqueia produção.
+- `content.legal.companyName`: Enviar razão social.
+- `content.legal.cnpj`: Enviar CNPJ para identificação institucional.
+- `content.ui.finalCta`: Aprovar chamada de contato comercial.
+- `content.ui.leadIntro`: Aprovar mensagem gerada pelo formulário para WhatsApp.
+- `content.ui.footerTagline`: Aprovar assinatura de rodapé.
+- `content.ui.experienceTitle`: Aprovar título da experiência.
+- `content.ui.faqHeading`: Aprovar título da seção de perguntas frequentes.
+- `content.ui.metaTitle`: Confirmar nome comercial e aprovar título SEO.
+- `content.ui.metaDescription`: Aprovar descrição SEO com dados comerciais confirmados.
+- `content.assetApprovals.symbol`: Símbolo HT autoral provisório, sem logotipo oficial fornecido.
+- `content.assetApprovals.geometry`: Rastreador, veículo, mapa e globo procedurais são estudos; exigem aprovação e gate de desempenho antes de assets finais.
+- `content.pending.domain`: Confirmar domínio de produção para canonical, sitemap e dados estruturados.
+- `content.pending.brandAssets`: Enviar logotipo, cores oficiais e licenças de tipografia, ou aprovar a identidade provisória.
+- `content.pending.product`: Enviar fotos, dimensões e nível de detalhe permitido para o rastreador.
+- `content.pending.features`: Enviar lista de funcionalidades confirmadas e tecnologia de comunicação, se publicável.
+- `content.pending.coverage`: Enviar informação de cobertura aprovada, sem inferir a partir da metáfora do globo.
+- `content.pending.leadDestination`: Configurar destino de leads e aprovar o fluxo de tratamento de dados antes de ativar envios.
+- `content.pending.baseCity`: Cidade brasileira escolhida provisoriamente para a demonstração; confirmar cidade-base e geometria.
+- `content.pending.scene03Alternative`: Alternativa não exibida; depende de aprovação jurídica e comprovação de disponibilidade.
+
+## Assets provisórios (25)
+
+- `public/assets/provisional/og.webp`
+- `public/assets/provisional/scene-1-mobile.avif`
+- `public/assets/provisional/scene-1-mobile.webp`
+- `public/assets/provisional/scene-1.avif`
+- `public/assets/provisional/scene-1.webp`
+- `public/assets/provisional/scene-2-mobile.avif`
+- `public/assets/provisional/scene-2-mobile.webp`
+- `public/assets/provisional/scene-2.avif`
+- `public/assets/provisional/scene-2.webp`
+- `public/assets/provisional/scene-3-mobile.avif`
+- `public/assets/provisional/scene-3-mobile.webp`
+- `public/assets/provisional/scene-3.avif`
+- `public/assets/provisional/scene-3.webp`
+- `public/assets/provisional/scene-4-mobile.avif`
+- `public/assets/provisional/scene-4-mobile.webp`
+- `public/assets/provisional/scene-4.avif`
+- `public/assets/provisional/scene-4.webp`
+- `public/assets/provisional/scene-5-mobile.avif`
+- `public/assets/provisional/scene-5-mobile.webp`
+- `public/assets/provisional/scene-5.avif`
+- `public/assets/provisional/scene-5.webp`
+- `public/assets/provisional/scene-6-mobile.avif`
+- `public/assets/provisional/scene-6-mobile.webp`
+- `public/assets/provisional/scene-6.avif`
+- `public/assets/provisional/scene-6.webp`

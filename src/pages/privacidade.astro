@@ -1,0 +1,11 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/site.json';
+---
+<Layout title={`Privacidade | ${content.brand.name.value}`} description="Informações sobre a política de privacidade da HelpTech Rastreamento." noindex={true}>
+  <div class="page-shell">
+    <header class="page-heading"><h1>{content.legal.privacyTitle.value}</h1></header>
+    <article class="prose legal-draft"><p class="draft-status">PROVISÓRIO · Aguardando aprovação</p><p>{content.legal.privacyBody.value}</p><p>{content.contact.unconfigured.value}</p><a class="button-secondary" href="/contato/">Voltar ao contato</a></article>
+  </div>
+</Layout>
+<style>.legal-draft{max-width:70ch;}.draft-status{font-size:.875rem;color:var(--color-signal);border-bottom:1px solid var(--color-line);padding-bottom:1.5rem;}</style>

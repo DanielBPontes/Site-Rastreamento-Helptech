@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import content from '../content/site.json';
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: content.faq.map((item) => ({ '@type': 'Question', name: item.question.value, acceptedAnswer: { '@type': 'Answer', text: item.answer.value } })) };
+---
+<Layout title={`Perguntas frequentes | ${content.brand.name.value}`} description="Tire suas dúvidas sobre a proposta e a demonstração de rastreamento da HelpTech.">
+  <div class="page-shell faq-page">
+    <header class="page-heading"><h1>Perguntas frequentes.</h1></header>
+    <div class="faq-list">{content.faq.map((item) => <details><summary>{item.question.value}</summary><p>{item.answer.value}</p></details>)}</div>
+    <a class="button" href="/contato/">Conversar com a HelpTech</a>
+    <script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />
+  </div>
+</Layout>
+<style>
+  .faq-list{max-width:850px;margin-bottom:3rem;}
+  details{border-top:1px solid var(--color-line);padding-block:.6rem;}
+  details:last-child{border-bottom:1px solid var(--color-line);}
+  summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:2rem;min-height:4.5rem;font-size:1.2rem;font-weight:550;}
+  summary::-webkit-details-marker{display:none;}
+  summary::after{content:'+';font-size:1.7rem;font-weight:300;color:var(--color-signal);}
+  details[open] summary::after{content:'−';}
+  details p{max-width:65ch;color:var(--color-text-muted);line-height:1.8;margin:0 2rem 1.6rem 0;}
+</style>

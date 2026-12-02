@@ -1,0 +1,84 @@
+---
+import { site } from '../config/site';
+import content from '../content/site.json';
+interface Props { id?: string }
+const { id = 'proposta' } = Astro.props;
+const configured = site.leadAdapter === 'whatsapp' ? Boolean(site.whatsappUrl) : Boolean(site.leadEndpoint);
+---
+<div class="lead-block" id={id}>
+  {!configured && <p class="demo-notice">{content.contact.unconfigured.value}</p>}
+  <form class="contact-form" data-lead-form data-adapter={site.leadAdapter} data-endpoint={site.leadEndpoint} data-whatsapp={site.whatsappNumber} aria-label="Solicitar uma proposta">
+    <div class="form-grid">
+      <div class="field">
+        <label for={`${id}-name`}>Seu nome <span aria-hidden="true">*</span></label>
+        <input id={`${id}-name`} name="name" autocomplete="name" required minlength="2" maxlength="100" aria-describedby={`${id}-name-error`} />
+        <span class="field-error" id={`${id}-name-error`} data-error-for="name"></span>
+      </div>
+      <div class="field">
+        <label for={`${id}-phone`}>WhatsApp ou telefone <span aria-hidden="true">*</span></label>
+        <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="24" placeholder="DDD + número" aria-describedby={`${id}-phone-error`} />
+        <span class="field-error" id={`${id}-phone-error`} data-error-for="phone"></span>
+      </div>
+      <div class="field">
+        <label for={`${id}-email`}>E-mail <span class="optional">(opcional)</span></label>
+        <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength="160" aria-describedby={`${id}-email-error`} />
+        <span class="field-error" id={`${id}-email-error`} data-error-for="email"></span>
+      </div>
+      <div class="field">
+        <label for={`${id}-profile`}>Você procura para</label>
+        <select id={`${id}-profile`} name="profile"><option value="personal">Meu veículo</option><option value="business">Uma empresa</option></select>
+      </div>
+      <div class="field" data-vehicles-field hidden>
+        <label for={`${id}-vehicles`}>Número de veículos <span aria-hidden="true">*</span></label>
+        <input id={`${id}-vehicles`} name="vehicles" type="number" inputmode="numeric" min="1" max="100000" step="1" aria-describedby={`${id}-vehicles-error`} />
+        <span class="field-error" id={`${id}-vehicles-error`} data-error-for="vehicles"></span>
+      </div>
+      <div class="field">
+        <label for={`${id}-city`}>Cidade e estado <span aria-hidden="true">*</span></label>
+        <input id={`${id}-city`} name="city" autocomplete="address-level2" required minlength="2" maxlength="120" aria-describedby={`${id}-city-error`} />
+        <span class="field-error" id={`${id}-city-error`} data-error-for="city"></span>
+      </div>
+      <div class="field field-wide">
+        <label for={`${id}-message`}>O que você procura? <span class="optional">(opcional)</span></label>
+        <textarea id={`${id}-message`} name="message" rows="3" maxlength="1200"></textarea>
+      </div>
+    </div>
+    <div hidden aria-hidden="true"><label>Deixe este campo vazio<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+    <div class="consent-field">
+      <input id={`${id}-consent`} name="consent" type="checkbox" required aria-describedby={`${id}-consent-error`} />
+      <label for={`${id}-consent`}>{content.legal.contactConsent.value} <a href="/privacidade/">privacidade</a>. <span aria-hidden="true">*</span></label>
+    </div>
+    <span class="field-error" id={`${id}-consent-error`} data-error-for="consent"></span>
+    <p class="form-note">Os campos com * são obrigatórios.</p>
+    <div class="form-actions"><button class="button" type="submit" disabled data-submit>Receber uma proposta</button>{site.whatsappUrl && <a class="button-secondary" href={site.whatsappUrl} target="_blank" rel="noopener noreferrer">Conversar no WhatsApp</a>}</div>
+    <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+    <noscript><p>Ative o JavaScript para usar este formulário.{site.whatsappUrl ? ' Você também pode conversar pelo WhatsApp no link acima.' : ' O canal de atendimento ainda está em configuração nesta demonstração.'}</p></noscript>
+  </form>
+</div>
+<script>import '../scripts/contact';</script>
+<style>
+  .lead-block { scroll-margin-top: 7rem; }
+  .demo-notice { border-left: 2px solid var(--color-signal); background: var(--color-matter); padding: 1rem 1.2rem; color: var(--color-text); font-size: .94rem; margin: 0 0 2rem; }
+  .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.3rem 1.5rem; }
+  .field { display:grid; gap:.5rem; align-content:start; }
+  .field-wide { grid-column:1/-1; }
+  .field[hidden] { display:none; }
+  label { font-size:.94rem; }
+  .optional,.form-note { color:var(--color-text-muted); font-size:.875rem; }
+  input:not([type=checkbox]),textarea,select { width:100%; min-height:3.25rem; border:1px solid #53656e; background:#0d1c22; color:var(--color-text); border-radius:6px; padding:.85rem 1rem; font:inherit; }
+  input::placeholder { color:#9cabb3; }
+  select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23b5c2c8' stroke-width='1.5'/%3E%3C/svg%3E"); background-size:12px 8px; background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem; }
+  textarea { resize:vertical; }
+  .consent-field { display:flex; align-items:flex-start; gap:.8rem; margin-top:1.5rem; }
+  input[type=checkbox] { width:1.25rem; height:1.25rem; flex:none; accent-color:var(--color-signal); margin-top:.15rem; }
+  .consent-field label { line-height:1.6; }
+  .consent-field a { text-decoration:underline; text-underline-offset:3px; }
+  .field-error { color:#ffb9b0; font-size:.875rem; min-height:.1rem; }
+  [aria-invalid=true] { border-color:#ffb9b0 !important; }
+  .form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.5rem; }
+  .form-status { min-height:1.6rem; max-width:65ch; margin:1rem 0 0; }
+  .form-status[data-state=error] { color:#ffb9b0; }
+  .form-status[data-state=success] { color:var(--color-signal); }
+  button:disabled { opacity:.6; cursor:wait; }
+  @media(max-width:600px){ .form-grid{grid-template-columns:1fr;} .form-actions{align-items:stretch;flex-direction:column;} }
+</style>
