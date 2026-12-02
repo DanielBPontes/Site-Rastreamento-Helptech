@@ -6,10 +6,27 @@
 - Sem arquivos de briefing fornecidos. Conteúdo e identidade dependentes de aprovação serão provisórios.
 - AGENTS.md e CLAUDE.md criados antes da implementação.
 
-## Próximos gates
-1. Ambiente: abrir servidor local.
-2. Pesquisa e versões: confrontar mínimos do prompt com versões reais disponíveis.
-3. Tokens e conteúdo: validar acessibilidade.
-4. Storyboard declarativo.
-5. Seis cenas em protótipo procedural/greybox com capturas e medição local.
-6. Desempenho: registrar evidências e limitações; não avançar para assets finais sem validar hardware.
+## Gates e evidências
+
+1. **Ambiente — passou.** Servidor local responde HTTP 200. Node, npm, git e Chrome presentes. Blender/toktx ausentes no PATH, registrados, sem necessidade para primitivas. Não houve publicação.
+2. **Pesquisa — passou.** Docs oficiais consultadas e divergências em RESEARCH/DECISIONS. Astro atualizado a 7.4.14 por alertas da série 6. TypeScript 6 preservado. Auditoria posterior com zero vulnerabilidades.
+3. **Arquitetura e tokens — passou no escopo local.** Design system, fonte variável WOFF2 local, conteúdo com status, páginas estáticas e formulário configurável. Nove rotas verificadas com axe, sem violações sérias/críticas nos três motores. Não equivale a auditoria humana completa de acessibilidade.
+4. **Storyboard — passou.** Seis faixas declarativas, faixas de câmera/composição e ZoomStack logarítmico em código e documentação.
+5. **Protótipo procedural/greybox — passou no escopo de emulação local.** Seis cenas, scroll reversível, capítulos/deep links, uma timeline/renderizador, fallback, modo reduzido e API determinística. Chrome, Firefox e WebKit verificados. Capturas desktop/mobile nos 11 progressos em docs/screenshots; sequência completa revisada em folhas de contato e quadros individuais. Modelos são estudos autorais provisórios.
+6. **Desempenho — pendente.** Intel UHD 630 local: aproximadamente 60,1 FPS nas seis cenas; CPU 4×: 53,0–57,9 FPS. Android/iPhone e hardware de referência não medidos; folga de 30% não comprovada e Lighthouse não executado por limite de disco. Este gate não está aprovado. Assets finais e V1 de produção não foram liberados.
+
+## Estrutura preparada para revisão local
+
+- Nove páginas, conteúdo comercial centralizado, perguntas, formulário e adaptadores webhook/WhatsApp. Sem destino configurado, nenhum dado é enviado.
+- Build estático de prévia passou. Build de produção bloqueia os itens e assets provisórios conforme esperado.
+- Testes unitários atuais: 16 aprovados (contato, status de conteúdo, timeline/ZoomStack). Astro Check sem erros, warnings ou hints.
+- Revisão independente levou a correções de BFCache, leitura sem JavaScript, troca dinâmica de movimento reduzido, links de capítulos e enquadramento do fallback após resize.
+- A estrutura comercial foi preparada como parte da cópia revisável; não equivale a avançar para modelos, dados geográficos ou produção finais após o gate pendente.
+
+## Validação final da cópia
+
+- PERFORMANCE/RELATORIO-V1/REVIEW consolidados, com medições e limites explícitos.
+- Pôsteres AVIF/WebP capturados do próprio canvas final, sem textos da interface incorporados, em desktop e mobile.
+- 50 combinações de casos de site cobertas por rodadas e reexecuções direcionadas (Chrome 30, Firefox 10, WebKit 10), além de 2 testes de ciclo de vida no Chrome. Não se afirma uma única execução integral sem falhas históricas.
+- Capítulos medidos em 44 × 44 px no mobile, sem overflow. WebKit exigiu tabindex="0" explícito no skip link; teste original passou após a correção.
+- Lighthouse, trace completo, leitor de tela e aparelhos reais continuam não verificados. Disco C: chegou a aproximadamente 20 MB livres; limpeza de relatórios temporários foi rejeitada automaticamente e não contornada.

@@ -1,0 +1,420 @@
+[
+  {
+    "progress": 0,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 11,
+      "triangles": 3770,
+      "points": 0,
+      "geometries": 11,
+      "textures": 3,
+      "frames": 3,
+      "fps": 20,
+      "frameTimes": [
+        50
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1
+      ],
+      "meanFrameMs": 50,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": -1,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.1,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 11,
+      "triangles": 3770,
+      "points": 0,
+      "geometries": 11,
+      "textures": 3,
+      "frames": 4,
+      "fps": 24.1,
+      "frameTimes": [
+        50,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0
+      ],
+      "meanFrameMs": 41.5,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": -0.9642857142857143,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.2,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 28,
+      "triangles": 8778,
+      "points": 0,
+      "geometries": 22,
+      "textures": 3,
+      "frames": 5,
+      "fps": 25.9,
+      "frameTimes": [
+        50,
+        33,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13
+      ],
+      "meanFrameMs": 38.666666666666664,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": -0.30000000000000004,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.3,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 18,
+      "triangles": 5010,
+      "points": 0,
+      "geometries": 22,
+      "textures": 3,
+      "frames": 6,
+      "fps": 26.8,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1
+      ],
+      "meanFrameMs": 37.25,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 0.7833333333333332,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.4,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 18,
+      "triangles": 5010,
+      "points": 0,
+      "geometries": 22,
+      "textures": 3,
+      "frames": 7,
+      "fps": 27.5,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1
+      ],
+      "meanFrameMs": 36.4,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 1.342857142857143,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.5,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 24,
+      "triangles": 7140,
+      "points": 0,
+      "geometries": 28,
+      "textures": 3,
+      "frames": 8,
+      "fps": 27.9,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1,
+        8
+      ],
+      "meanFrameMs": 35.833333333333336,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 2.2545454545454544,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.6,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 7,
+      "triangles": 2132,
+      "points": 0,
+      "geometries": 28,
+      "textures": 3,
+      "frames": 9,
+      "fps": 28.1,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33,
+        33,
+        34
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1,
+        8,
+        0
+      ],
+      "meanFrameMs": 35.57142857142857,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 3.89090909090909,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.7,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 13,
+      "triangles": 10452,
+      "points": 2790,
+      "geometries": 34,
+      "textures": 3,
+      "frames": 10,
+      "fps": 28.4,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33,
+        33,
+        34,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1,
+        8,
+        0,
+        7
+      ],
+      "meanFrameMs": 35.25,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 5.422222222222222,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.8,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 6,
+      "triangles": 8320,
+      "points": 2790,
+      "geometries": 34,
+      "textures": 3,
+      "frames": 11,
+      "fps": 28.6,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33,
+        33,
+        34,
+        33,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1,
+        8,
+        0,
+        7,
+        0
+      ],
+      "meanFrameMs": 35,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 6.533333333333334,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 0.9,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 10,
+      "triangles": 11236,
+      "points": 2790,
+      "geometries": 38,
+      "textures": 3,
+      "frames": 12,
+      "fps": 28.7,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33,
+        33,
+        34,
+        33,
+        33,
+        33
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1,
+        8,
+        0,
+        7,
+        0,
+        3
+      ],
+      "meanFrameMs": 34.8,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 7.257142857142857,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  },
+  {
+    "progress": 1,
+    "tier": 2,
+    "stats": {
+      "drawCalls": 4,
+      "triangles": 2916,
+      "points": 0,
+      "geometries": 38,
+      "textures": 3,
+      "frames": 13,
+      "fps": 28.8,
+      "frameTimes": [
+        50,
+        33,
+        33,
+        33,
+        33,
+        33,
+        34,
+        33,
+        33,
+        33,
+        34
+      ],
+      "renderTimes": [
+        404,
+        1,
+        1,
+        0,
+        13,
+        1,
+        1,
+        8,
+        0,
+        7,
+        0,
+        3,
+        1
+      ],
+      "meanFrameMs": 34.72727272727273,
+      "p95FrameMs": 50,
+      "mode": "webgl",
+      "tier": 2,
+      "dpr": 1,
+      "zoomLog": 7.4,
+      "renderer": "ANGLE (Intel, Intel(R) HD Graphics 400 Direct3D11 vs_5_0 ps_5_0), or similar"
+    }
+  }
+]

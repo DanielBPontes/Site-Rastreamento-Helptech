@@ -17,6 +17,8 @@ Conferência em 02/12/2026 nos manifests dos pacotes instalados. Licenças compl
 
 Os binários WOFF2 são servidos pelo próprio projeto. A atribuição não transforma a tipografia provisória em identidade oficial da HelpTech.
 
+Licença SIL completa acompanha os arquivos em `public/fonts/OFL.txt`. O transcoder Basis distribuído com Three.js usa Apache-2.0, conforme o README do pacote e a [licença oficial da Binomial](https://github.com/BinomialLLC/basis_universal/blob/master/LICENSE). Cópias das licenças de Three.js e Basis acompanham `public/decoders/`. Esses decodificadores são preparados para a etapa futura de assets e não são carregados pelo protótipo procedural.
+
 ## Modelos e ilustrações provisórios
 
 Dispositivo estilizado, veículo genérico, estrutura de linhas, mapa de greybox, esfera e símbolo temporário são geometrias/ilustrações procedurais criadas especificamente neste projeto por código. Não reproduzem fabricante ou local real de instalação. Não derivam de modelos baixados. São provisórios e dependem de aprovação/substituição pelos insumos da HelpTech.

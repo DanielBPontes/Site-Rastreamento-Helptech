@@ -6,7 +6,7 @@ const safeHttps = (value: string | undefined): string => {
   if (!value) return '';
   try {
     const url = new URL(value);
-    return url.protocol === 'https:' || (env.DEV && ['localhost', '127.0.0.1'].includes(url.hostname)) ? url.href : '';
+    return url.protocol === 'https:' || (env.DEV && url.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(url.hostname)) ? url.href : '';
   } catch { return ''; }
 };
 const whatsappNumber = cleanPhone(env.PUBLIC_WHATSAPP_NUMBER || content.contact.whatsapp.value);

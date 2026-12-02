@@ -22,7 +22,7 @@ Astro 7.4.14 substitui a major 6 indicada no prompt devido aos resultados da aud
 | Comando | Resultado |
 | --- | --- |
 | `npm run dev` | Servidor local em 127.0.0.1. |
-| `npm run assets` | Copia WOFF2 e decodificadores locais e gera estudos visuais provisórios. Executar antes do primeiro build; sobrescreve pôsteres de estudo. |
+| `npm run assets` | Prepara fontes, licenças e decodificadores locais; gera estudos apenas se faltarem. Preserva os pôsteres capturados. `npm run assets -- --reset-posters` restaura os estudos vetoriais. |
 | `npm run check` | Verificação Astro e TypeScript. |
 | `npm test` | Testes unitários com Vitest. |
 | `npm run build` | Build de prévia em `dist/`; aceita provisórios com aviso e atualiza pendências e orçamentos. |
@@ -44,6 +44,8 @@ npm run test:e2e
 
 A suite cobre 1440×900, 1280×720, 390×844 e 360×800, incluindo scroll nos dois sentidos, fallback, teclado, formulário e axe. Capturas determinísticas ficam em `docs/screenshots/`. O envio de formulário nos testes usa uma rota interceptada e dados fictícios, sem transmissão a um serviço real.
 
+Nesta máquina, o Chromium esperado pelo pacote não estava no cache e o disco ficou sem espaço para o download. A QA Chromium usou o Chrome instalado com `$env:PLAYWRIGHT_CHANNEL='chrome'`; Firefox e WebKit usaram os binários já existentes. `PLAYWRIGHT_COMPACT=true` desliga traces Playwright e o relatório HTML para economizar espaço; as asserções e capturas visuais explícitas continuam iguais.
+
 Para Lighthouse, se não houver Chrome instalado, aponte para o Chromium do Playwright:
 
 ```powershell
@@ -53,6 +55,8 @@ npm run test:perf
 ```
 
 O Lighthouse serve `dist/` na porta 4322, faz três rodadas por URL e grava relatórios em `docs/lighthouse/`. A configuração cobra Performance 85 na home e 95 nas páginas comerciais, além de 95 em acessibilidade, boas práticas e SEO. O modo local sem domínio aprovado usa `noindex`; isso pode reprovar a meta de SEO de produção. Métricas headless e Lighthouse não comprovam INP de campo nem desempenho em Android/iPhone físicos. Os resultados e limites devem constar em `docs/PERFORMANCE.md`.
+
+As medições por cena usam o mesmo `PLAYWRIGHT_CHANNEL` opcional. Com espaço suficiente, `PERF_TRACE=true` ativa um trace CDP gravado diretamente em `docs/perf/experience-cpu-N.trace.json.gz`; por padrão são geradas apenas as métricas JSON.
 
 ## Conteúdo, contatos e aprovação
 

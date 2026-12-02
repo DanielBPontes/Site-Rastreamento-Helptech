@@ -9,3 +9,4 @@ playwright-report/
 .lighthouseci/
 *.log
 .local/
+docs/screenshots/**/*.png
