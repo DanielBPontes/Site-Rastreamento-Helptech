@@ -76,6 +76,52 @@ test('scroll real avança e retrocede sem capturar a barra nativa', async ({ pag
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY)).not.toBe('hidden');
 });
 
+test('os capítulos ficam dentro da janela e abaixo do texto em telas compactas', async ({ page }) => {
+  await page.goto('/?test&tier=0');
+  await experience(page);
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[320, 480], [568, 320], [768, 500], [1200, 600]]) {
+    await page.setViewportSize({ width, height });
+    await assertChapterTargets(page);
+    for (const progress of [0, .39, .58, .78, .95]) {
+      const violations = await page.evaluate(async value => {
+        const api = window.__experience!;
+        api.setProgress(value);
+        await api.waitForIdle();
+        const bottom = document.querySelector('.experience-bottom')!.getBoundingClientRect();
+        const controls = [...document.querySelectorAll('.experience-bottom :is(a, button)')];
+        const copy = document.querySelector('[data-scene-copy][aria-hidden="false"]')!;
+        return {
+          clipped: bottom.bottom > innerHeight || controls.some(control => {
+            const rect = control.getBoundingClientRect();
+            return rect.left < 0 || rect.right > innerWidth;
+          }),
+          overlaps: Array.from(copy.children).some(child => child.getBoundingClientRect().bottom > bottom.top),
+        };
+      }, progress);
+      expect(violations, `${width}×${height}, progresso ${progress}`).toEqual({ clipped: false, overlaps: false });
+    }
+  }
+});
+
+test('a reprodução começa após cinco segundos e para com o controle de pausa', async ({ page }) => {
+  await page.goto('/?test');
+  await experience(page);
+  expect(await page.evaluate(() => window.__experience!.getTier())).toBeGreaterThan(0);
+  const firstScrollTime = await page.evaluate(() => {
+    if (window.scrollY > 0) return performance.now();
+    return new Promise<number>(resolve => {
+      window.addEventListener('scroll', () => resolve(performance.now()), { once: true });
+    });
+  });
+  expect(firstScrollTime).toBeGreaterThanOrEqual(4_995);
+  await expect.poll(() => page.evaluate(() => window.__experience!.getProgress())).toBeGreaterThan(.02);
+  await page.getByRole('button', { name: 'Pausar experiência 3D' }).click();
+  const stoppedAt = await page.evaluate(() => window.scrollY);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.scrollY)).toBe(stoppedAt);
+});
+
 test('tier zero mantém narrativa e navegação por teclado', async ({ page }) => {
   await page.goto('/?test&tier=0');
   await experience(page);

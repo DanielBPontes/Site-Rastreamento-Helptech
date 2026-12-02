@@ -13,7 +13,9 @@ Todas as cenas usam a mesma cena Three.js e a mesma timeline pausada. O progress
 
 ## Enquadramento
 
-Desktop: palco de cerca de 700svh; texto à esquerda, objeto à direita, capítulos no rodapé do palco. Mobile: cerca de 450svh, objeto acima e texto abaixo, distância de câmera maior e rolagem nativa. Sobreposições na fronteira devem ocupar entre 2% e 4% do progresso.
+Desktop: palco de cerca de 700svh, com texto à esquerda e objeto à direita. Mobile: cerca de 450svh, com objeto acima do texto e câmera mais distante. O rodapé dos capítulos ocupa uma faixa própria e pode quebrar em duas linhas nas telas estreitas. A sobreposição intencional entre cenas ocupa de 2% a 4% do progresso.
+
+Na entrada pelo topo, após cinco segundos sem rolagem, a experiência 3D avança por 30 segundos até a última cena usando a rolagem nativa. Intervenções do usuário devolvem o controle manual. Links diretos, modo estático e movimento reduzido preservam o controle manual desde o início.
 
 ## Validação prevista
 

@@ -20,6 +20,9 @@ function chapterProgress(scene: SceneDefinition): number {
   return scene.id === 'cena-6' ? 0.96 : scene.start + (scene.start ? 0.022 : 0);
 }
 
+const autoplayDelayMs = 5_000;
+const autoplayDurationSeconds = 30;
+
 /** Mount once. The returned teardown owns every listener, observer and GPU resource. */
 export async function mountExperience(root: HTMLElement): Promise<() => void> {
   const stage = root.querySelector<HTMLElement>('[data-stage]');
@@ -52,6 +55,10 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   let loading = false;
   let stopLenis: (() => void) | undefined;
   let lenisRequest = 0;
+  let autoplayAvailable = !forcedStatic && !reduced && !document.hidden && !location.hash && window.scrollY === 0;
+  let autoplayTimer = 0;
+  let autoplay: gsap.core.Tween | undefined;
+  let autoplayScrollY = window.scrollY;
   const state = { progress: 0 };
 
   function syncMode(): void {
@@ -74,7 +81,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     pendingFrame = 0;
     if (destroyed || !world || !inView || document.hidden || reduced || paused) return;
     world.update(state.progress, mobile);
-    if (world.render(!manualControl)) requestRender();
+    if (world.render(!manualControl) || autoplay) requestRender();
   }
 
   function requestRender(): void {
@@ -84,6 +91,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   function syncHUD(): void {
     const p = clampProgress(state.progress);
     const current = sceneAtProgress(p);
+    const sceneChanged = current !== activeScene;
     root.dataset.scene = String(current);
     root.style.setProperty('--experience-progress', String(p));
     for (const copy of copies) {
@@ -91,16 +99,18 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
       const weight = sceneWeight(p, index);
       copy.style.opacity = String(weight);
       copy.style.visibility = weight > 0.001 ? 'visible' : 'hidden';
-      copy.style.pointerEvents = index === current ? 'auto' : 'none';
-      copy.setAttribute('aria-hidden', String(index !== current));
-      copy.inert = index !== current;
+      if (sceneChanged) {
+        copy.style.pointerEvents = index === current ? 'auto' : 'none';
+        copy.setAttribute('aria-hidden', String(index !== current));
+        copy.inert = index !== current;
+      }
     }
     if (progressBar) {
       progressBar.style.width = '100%';
       progressBar.style.transformOrigin = 'left';
       progressBar.style.transform = `scaleX(${p})`;
     }
-    if (current !== activeScene) {
+    if (sceneChanged) {
       activeScene = current;
       for (const chapter of chapters) {
         const active = Number(chapter.dataset.chapter) === current;
@@ -128,6 +138,44 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     onRefresh: syncHUD,
   });
 
+  function stopAutoplay(): void {
+    autoplayAvailable = false;
+    window.clearTimeout(autoplayTimer);
+    autoplayTimer = 0;
+    autoplay?.kill();
+    autoplay = undefined;
+  }
+
+  function startAutoplay(): void {
+    if (!autoplayAvailable || autoplayTimer || !world || loading || paused || document.hidden || window.scrollY !== 0) return;
+    autoplayAvailable = false;
+    const playback = { progress: 0 };
+    autoplay = gsap.to(playback, {
+      progress: 1,
+      duration: autoplayDurationSeconds,
+      ease: 'none',
+      onUpdate: () => {
+        if (window.scrollY !== autoplayScrollY) { stopAutoplay(); return; }
+        const top = gsap.utils.interpolate(scrollTrigger.start, scrollTrigger.end, playback.progress);
+        window.scrollTo({ top, behavior: 'instant' });
+        autoplayScrollY = window.scrollY;
+      },
+      onComplete: () => { autoplay = undefined; },
+    });
+    requestRender();
+  }
+
+  const cancelOnScroll = (): void => {
+    if ((autoplayAvailable || autoplay) && window.scrollY !== (autoplay ? autoplayScrollY : 0)) stopAutoplay();
+  };
+  window.addEventListener('scroll', cancelOnScroll, { passive: true });
+  if (autoplayAvailable) {
+    autoplayTimer = window.setTimeout(() => {
+      autoplayTimer = 0;
+      startAutoplay();
+    }, Math.max(0, autoplayDelayMs - performance.now()));
+  }
+
   const observer = new IntersectionObserver(([entry]) => {
     inView = Boolean(entry?.isIntersecting);
     if (inView) requestRender();
@@ -137,8 +185,10 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   const resizeObserver = new ResizeObserver(() => { world?.resize(); requestRender(); });
   resizeObserver.observe(stage);
   const visibility = (): void => {
-    if (document.hidden && pendingFrame) { cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
-    else requestRender();
+    if (document.hidden) {
+      stopAutoplay();
+      if (pendingFrame) { cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
+    } else requestRender();
   };
   document.addEventListener('visibilitychange', visibility);
 
@@ -154,6 +204,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   });
 
   function releaseControl(): void {
+    stopAutoplay();
     if (!manualControl) return;
     manualControl = false;
     scrollTrigger.enable(false, false);
@@ -178,7 +229,12 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     chapter.addEventListener('click', handler);
     return { chapter, handler };
   });
-  const togglePause = (): void => { paused = !paused; syncMode(); requestRender(); };
+  const togglePause = (): void => {
+    stopAutoplay();
+    paused = !paused;
+    syncMode();
+    requestRender();
+  };
   pauseButton?.addEventListener('click', togglePause);
 
   function scrollToHash(): void {
@@ -206,6 +262,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   window.addEventListener('pageshow', restorePage);
 
   function fallBack(): void {
+    stopAutoplay();
     if (pendingFrame) { cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
     world?.dispose();
     world = null;
@@ -239,6 +296,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   }
   const reducedChange = (): void => {
     reduced = reduceMedia.matches;
+    if (reduced) stopAutoplay();
     void configureLenis();
     syncMode();
     if (!reduced) void startWorld();
@@ -275,9 +333,11 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   root.dataset.enhanced = 'true';
   ScrollTrigger.refresh();
   scrollToHash();
+  startAutoplay();
   if (import.meta.env.DEV || query.has('test')) {
     window.__experience = {
       setProgress(progress) {
+        stopAutoplay();
         manualControl = true;
         scrollTrigger.disable(false);
         scrollTrigger.getTween()?.pause();
@@ -298,6 +358,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
 
   return () => {
     destroyed = true;
+    stopAutoplay();
     lenisRequest++;
     if (pendingFrame) cancelAnimationFrame(pendingFrame);
     stopLenis?.();
@@ -308,6 +369,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     finePointer.removeEventListener('change', pointerChange);
     window.removeEventListener('hashchange', scrollToHash);
     window.removeEventListener('pageshow', restorePage);
+    window.removeEventListener('scroll', cancelOnScroll);
     window.removeEventListener('wheel', releaseControl);
     window.removeEventListener('touchstart', releaseControl);
     window.removeEventListener('keydown', releaseOnKey);

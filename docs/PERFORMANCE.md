@@ -68,6 +68,10 @@ As 22 capturas ficam em `docs/screenshots/chromium/` e `docs/screenshots/mobile/
 - Uma tentativa de remover somente `test-results/` e `playwright-report/`, pastas geradas e ignoradas no workspace, foi rejeitada pela revisão automática de execução com `blocked by policy`, sem motivo adicional. A exclusão não ocorreu e não foi contornada.
 - Traces pesados, novos downloads e medições físicas foram evitados após essa limitação. Não há evidência de Safari/iOS, Android real, browsers embutidos ou leitor de tela.
 
+## Reprodução automática na prévia interna
+
+Uma passagem completa em Chrome headless, 1440×900, Intel UHD 630, levou 30,02 s entre o início da rolagem e a marca. Nas seis amostras da janela móvel de quadros, a média ficou entre 60,0 e 60,1 FPS e o percentil 95 entre 17,0 e 17,4 ms. O resultado se refere a essa máquina e execução. A medição em celulares reais continua pendente.
+
 ## Lighthouse
 
 Depois de encerrar o servidor de desenvolvimento, o espaço livre aumentou para aproximadamente 219 MB, permitindo Lighthouse no build estático. A configuração mantém três rodadas por padrão; esta execução usou uma rodada por URL com `lhci autorun --collect.numberOfRuns=1`, em mobile simulado e Chrome local. Houve uma rodada inicial e outra após corrigir os nomes acessíveis da marca/capítulos; a tabela contém a rodada final.
