@@ -27,11 +27,15 @@ Rotas e telemetria do protótipo são fictícias e identificadas como simulaçã
 
 ## Modelos da prévia local
 
-- **Carro.** `SUV`, do [Cars Pack de Quaternius](https://quaternius.com/packs/cars.html), obtido pelo [GLB publicado no Poly Pizza](https://poly.pizza/m/xsMtZhBkxL). CC0. A prévia usa pintura azul acinzentada e escala adaptada à cena.
+- **Carro.** `NormalCar2`, do [Cars Pack de Quaternius](https://quaternius.com/packs/cars.html), obtido pelo [GLB publicado no Poly Pizza](https://poly.pizza/m/unqqkULtRU). CC0. A prévia usa pintura azul acinzentada e escala adaptada à cena.
 - **Mapa fictício.** `road-straight` e `road-crossroad` do [City Kit (Roads) 2.2, publicado por Kenney](https://opengameart.org/content/city-kit-roads). CC0. As duas peças e o atlas compartilhado vêm do kit. A licença fornecida acompanha os arquivos.
 - **Terra noturna.** Textura ilustrativa gerada com os dados [Land 1:110m](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) e [Populated Places 1:110m](https://www.naturalearthdata.com/downloads/110m-cultural-vectors/110m-populated-places/) do Natural Earth, em [domínio público](https://www.naturalearthdata.com/about/terms-of-use/). As luzes são estilizadas a partir dos pontos das cidades.
 
 As três geometrias são comprimidas no preparo da prévia. Os modelos importados ficam na pasta provisória. Em WebGL, `?modelos=procedurais` permite comparar o carro e o mapa anteriores.
+
+## Marca HTech Rastreamento
+
+Logotipo de 1080 × 384 e símbolo em SVG obtidos da própria [plataforma HTech Rastreamento](https://rastreamento.avalonlabs.com.br/). O [SVG original](https://rastreamento.avalonlabs.com.br/brand/htech-logo.svg) é usado nas páginas claras. A variante sobre fundo escuro preserva o desenho e o ciano e troca o preenchimento marinho pelo azul claro da referência. A marca pertence ao titular e permanece restrita ao contexto desta prévia.
 
 ## Ferramentas de desenvolvimento
 

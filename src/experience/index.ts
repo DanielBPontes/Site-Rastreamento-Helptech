@@ -1,7 +1,7 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { easing } from './timeline/easing';
-import { clampProgress, sceneAtProgress, scenes, sceneWeight } from './timeline/scenes';
+import { clampProgress, sceneAtProgress, scenes, sceneWeight, type SceneDefinition } from './timeline/scenes';
 import type { RenderStats, WorldRenderer } from './render/world';
 
 export type ExperienceAPI = {
@@ -14,6 +14,10 @@ export type ExperienceAPI = {
 
 declare global {
   interface Window { __experience?: ExperienceAPI }
+}
+
+function chapterProgress(scene: SceneDefinition): number {
+  return scene.id === 'cena-6' ? 0.96 : scene.start + (scene.start ? 0.022 : 0);
 }
 
 /** Mount once. The returned teardown owns every listener, observer and GPU resource. */
@@ -167,7 +171,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
       if (!scene || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
       releaseControl();
-      const target = scrollTrigger.start + (scene.start + (scene.start ? 0.022 : 0)) * (scrollTrigger.end - scrollTrigger.start);
+      const target = scrollTrigger.start + chapterProgress(scene) * (scrollTrigger.end - scrollTrigger.start);
       window.scrollTo({ top: target, behavior: reduced ? 'instant' : 'smooth' });
       history.replaceState(null, '', `#${scene.id}`);
     };
@@ -183,7 +187,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     const scene = scenes[Number(match[1]) - 1];
     if (!scene) return;
     releaseControl();
-    const progress = scene.start + (scene.start ? 0.022 : 0);
+    const progress = chapterProgress(scene);
     const target = scrollTrigger.start + progress * (scrollTrigger.end - scrollTrigger.start);
     window.scrollTo({ top: target, behavior: 'instant' });
     ScrollTrigger.update();

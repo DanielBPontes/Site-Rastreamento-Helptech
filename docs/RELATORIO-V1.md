@@ -15,7 +15,8 @@ Data: 02/12/2026. Escopo executado: protótipo local revisável do prompt origin
 ## Decisões e desvios
 
 - Astro 7.4.14 adotado porque a auditoria da série 6 trouxe alertas altos/críticos sem correção nessa major. TypeScript permanece 6.0.3. Auditoria após a troca: zero vulnerabilidades.
-- Rastreador, carro, mapa e globo são estudos provisórios. A variante local testa um SUV do Quaternius, duas peças de rua do Kenney e uma Terra noturna com dados do Natural Earth. A fase de assets finais aguarda o gate de desempenho em hardware.
+- Rastreador, carro, mapa e globo são estudos provisórios. A variante local testa um sedã do Quaternius, duas peças de rua do Kenney e uma Terra noturna com dados do Natural Earth. A fase de assets finais aguarda o gate de desempenho em hardware.
+- O SVG original da HTech Rastreamento foi aplicado à prévia. A variante em fundo escuro conserva o desenho e o ciano. A paleta segue a referência fornecida.
 - Identidade visual provisória: azul-petróleo, neutros frios e um acento verde. Símbolo e wordmark dependem de aprovação.
 - Sem câmera automática contínua nesta etapa; renderização sob demanda reduz trabalho quando a página está parada. detect-gpu/benchmarks ainda não integrados: tier inicial conservador e medição direta, sem prometer classificação validada.
 - Sem domínio aprovado: canonical é omitido, sitemap fica sem URLs e indexação fica bloqueada. Textos jurídicos são pendências, não políticas finais.

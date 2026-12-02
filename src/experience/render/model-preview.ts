@@ -34,7 +34,7 @@ export async function loadPreviewModels(): Promise<PreviewModels> {
   const globe = new THREE.TextureLoader().loadAsync('/assets/provisional/earth-night.webp')
     .catch(() => undefined);
   const [car, straightRoad, crossroads, globeMap] = await Promise.all([
-    load('quaternius-suv'),
+    load('quaternius-sedan'),
     load('road-straight'),
     load('road-crossroad'),
     globe,
@@ -57,7 +57,7 @@ function visitMaterials(root: THREE.Object3D, visit: (material: THREE.Material) 
 
 export function preparePreviewCar(car: THREE.Group): THREE.Material | undefined {
   const colors: Record<string, number> = {
-    White: 0x344b59,
+    LightBlue: 0x344b59,
     Windows: 0x142a34,
     Black: 0x111a1e,
     Grey: 0x697d86,
@@ -68,13 +68,13 @@ export function preparePreviewCar(car: THREE.Group): THREE.Material | undefined 
   visitMaterials(car, (material) => {
     if (!(material instanceof THREE.MeshStandardMaterial)) return;
     material.color.setHex(colors[material.name] ?? colors.Grey!);
-    material.metalness = material.name === 'White' ? 0.48 : 0.18;
+    material.metalness = material.name === 'LightBlue' ? 0.48 : 0.18;
     material.roughness = material.name === 'Windows' ? 0.26 : 0.43;
     material.transparent = true;
-    if (material.name === 'White') paint = material;
+    if (material.name === 'LightBlue') paint = material;
   });
   car.rotation.y = -Math.PI / 2;
-  car.scale.set(1.17, 1.22, 1.17);
+  car.scale.set(1.46, 1.51, 1.46);
   car.position.y = -0.94;
   return paint;
 }

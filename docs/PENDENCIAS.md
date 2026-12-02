@@ -12,9 +12,9 @@ Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
 
 ## Conteúdo provisório (63)
 
-- `content.brand.wordmark`: Aprovar composição tipográfica provisória ou enviar logotipo.
+- `content.brand.wordmark`: Validar aplicação da marca no site comercial.
 - `content.brand.descriptor`: Aprovar descritor da marca.
-- `content.brand.name`: Confirmar nome comercial e enviar logotipo e identidade visual.
+- `content.brand.name`: Validar uso do nome da plataforma no site comercial.
 - `content.brand.tagline`: Aprovar assinatura comercial.
 - `content.brand.alternativeTagline`: Alternativa de assinatura, sujeita à aprovação comercial e jurídica.
 - `content.brand.description`: Aprovar descrição da solução e validar informações comerciais.
@@ -65,7 +65,7 @@ Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
 - `content.ui.faqHeading`: Aprovar título da seção de perguntas frequentes.
 - `content.ui.metaTitle`: Confirmar nome comercial e aprovar título SEO.
 - `content.ui.metaDescription`: Aprovar descrição SEO com dados comerciais confirmados.
-- `content.assetApprovals.symbol`: Símbolo HT autoral provisório, sem logotipo oficial fornecido.
+- `content.assetApprovals.symbol`: Validar aplicação da variante da logo oficial sobre o fundo escuro.
 - `content.assetApprovals.geometry`: Rastreador, veículo, mapa e globo procedurais são estudos; exigem aprovação e gate de desempenho antes de assets finais.
 - `content.pending.domain`: Confirmar domínio de produção para canonical, sitemap e dados estruturados.
 - `content.pending.brandAssets`: Enviar logotipo, cores oficiais e licenças de tipografia, ou aprovar a identidade provisória.
@@ -76,11 +76,14 @@ Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
 - `content.pending.baseCity`: Cidade brasileira escolhida provisoriamente para a demonstração; confirmar cidade-base e geometria.
 - `content.pending.scene03Alternative`: Alternativa não exibida; depende de aprovação jurídica e comprovação de disponibilidade.
 
-## Assets provisórios (31)
+## Assets provisórios (34)
 
+- `public/assets/provisional/brand/htech-logo-on-dark.svg`
+- `public/assets/provisional/brand/htech-logo.svg`
+- `public/assets/provisional/brand/htech-mark.svg`
 - `public/assets/provisional/earth-night.webp`
 - `public/assets/provisional/model-preview/KENNEY-LICENSE.txt`
-- `public/assets/provisional/model-preview/quaternius-suv.glb.gz`
+- `public/assets/provisional/model-preview/quaternius-sedan.glb.gz`
 - `public/assets/provisional/model-preview/road-crossroad.glb.gz`
 - `public/assets/provisional/model-preview/road-straight.glb.gz`
 - `public/assets/provisional/model-preview/Textures/colormap.png`

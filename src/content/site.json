@@ -1,8 +1,8 @@
 {
   "brand": {
-    "wordmark": { "value": "helptech", "status": "provisorio", "nota": "Aprovar composição tipográfica provisória ou enviar logotipo." },
+    "wordmark": { "value": "HTech", "status": "provisorio", "nota": "Validar aplicação da marca no site comercial." },
     "descriptor": { "value": "RASTREAMENTO", "status": "provisorio", "nota": "Aprovar descritor da marca." },
-    "name": { "value": "HelpTech Rastreamento", "status": "provisorio", "nota": "Confirmar nome comercial e enviar logotipo e identidade visual." },
+    "name": { "value": "HTech Rastreamento", "status": "provisorio", "nota": "Validar uso do nome da plataforma no site comercial." },
     "tagline": { "value": "Conectado ao que importa.", "status": "provisorio", "nota": "Aprovar assinatura comercial." },
     "alternativeTagline": { "value": "Seu veículo. Sua tranquilidade.", "status": "provisorio", "nota": "Alternativa de assinatura, sujeita à aprovação comercial e jurídica." },
     "description": { "value": "Conheça a proposta de rastreamento veicular da HelpTech. Converse sobre seu veículo ou sua frota e consulte as condições disponíveis.", "status": "provisorio", "nota": "Aprovar descrição da solução e validar informações comerciais." }
@@ -65,7 +65,7 @@
     "metaDescription": { "value": "Conheça a proposta de rastreamento veicular da HelpTech e converse sobre seu veículo ou sua frota.", "status": "provisorio", "nota": "Aprovar descrição SEO com dados comerciais confirmados." }
   },
   "assetApprovals": {
-    "symbol": { "value": "src/components/Brand.astro e public/favicon.svg", "status": "provisorio", "nota": "Símbolo HT autoral provisório, sem logotipo oficial fornecido." },
+    "symbol": { "value": "public/assets/provisional/brand/", "status": "provisorio", "nota": "Validar aplicação da variante da logo oficial sobre o fundo escuro." },
     "geometry": { "value": "src/experience/render/world.ts", "status": "provisorio", "nota": "Rastreador, veículo, mapa e globo procedurais são estudos; exigem aprovação e gate de desempenho antes de assets finais." }
   },
   "pending": {

@@ -65,20 +65,20 @@ const configured = site.leadAdapter === 'whatsapp' ? Boolean(site.whatsappUrl) :
   .field[hidden] { display:none; }
   label { font-size:.94rem; }
   .optional,.form-note { color:var(--color-text-muted); font-size:.875rem; }
-  input:not([type=checkbox]),textarea,select { width:100%; min-height:3.25rem; border:1px solid #53656e; background:#0d1c22; color:var(--color-text); border-radius:6px; padding:.85rem 1rem; font:inherit; }
-  input::placeholder { color:#9cabb3; }
+  input:not([type=checkbox]),textarea,select { width:100%; min-height:3.25rem; border:1px solid var(--color-control); background:var(--color-field); color:var(--color-text); border-radius:6px; padding:.85rem 1rem; font:inherit; }
+  input::placeholder { color:var(--color-text-muted); }
   select { appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23b5c2c8' stroke-width='1.5'/%3E%3C/svg%3E"); background-size:12px 8px; background-repeat:no-repeat; background-position:right 1rem center; padding-right:2.5rem; }
   textarea { resize:vertical; }
   .consent-field { display:flex; align-items:flex-start; gap:.8rem; margin-top:1.5rem; }
   input[type=checkbox] { width:1.25rem; height:1.25rem; flex:none; accent-color:var(--color-signal); margin-top:.15rem; }
   .consent-field label { line-height:1.6; }
   .consent-field a { text-decoration:underline; text-underline-offset:3px; }
-  .field-error { color:#ffb9b0; font-size:.875rem; min-height:.1rem; }
-  [aria-invalid=true] { border-color:#ffb9b0 !important; }
+  .field-error { color:var(--color-error); font-size:.875rem; min-height:.1rem; }
+  [aria-invalid=true] { border-color:var(--color-error) !important; }
   .form-actions { display:flex; flex-wrap:wrap; align-items:center; gap:1rem; margin-top:1.5rem; }
   .form-status { min-height:1.6rem; max-width:65ch; margin:1rem 0 0; }
-  .form-status[data-state=error] { color:#ffb9b0; }
-  .form-status[data-state=success] { color:var(--color-signal); }
+  .form-status[data-state=error] { color:var(--color-error); }
+  .form-status[data-state=success] { color:var(--color-link); }
   button:disabled { opacity:.6; cursor:wait; }
   @media(max-width:600px){ .form-grid{grid-template-columns:1fr;} .form-actions{align-items:stretch;flex-direction:column;} }
 </style>

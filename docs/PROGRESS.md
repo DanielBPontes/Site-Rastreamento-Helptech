@@ -45,3 +45,9 @@
 
 - O usuário confirmou o acesso à prévia pela rede. O sedã deu lugar a um SUV do Quaternius. O globo agora mostra a Terra noturna com costas do Natural Earth e luzes estilizadas. As transições, o traçado verde e o ponto vermelho foram preservados.
 - O disco C: ficou sem espaço. O novo build estático foi validado em `D:/HelpTech-Preview-Temp/suv-globe` e passou a servir a mesma porta interna. O build anterior ficou em `D:/HelpTech-Preview-Temp/build-anterior`.
+
+## Marca e comparação dos carros
+
+- A logo oficial da plataforma entra no final da animação e no cabeçalho. O palco usa azul-marinho e ciano. As páginas de conteúdo usam branco e azul claro.
+- Testados SUV e sedã do Quaternius e hatchback de Kay Lousberg no mesmo enquadramento da animação. O sedã foi selecionado, com 40.081 bytes de transferência em gzip. O build preserva o globo e o mapa com linha verde e pulso vermelho.
+- Testados final da animação, 3 rotas com axe, modo estático e ciclos de scroll no Chrome desktop e mobile emulado. A prévia atual na porta 4173 serve `D:/HelpTech-Preview-Temp/brand-lan`.

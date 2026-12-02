@@ -8,6 +8,7 @@ const { title = content.ui.metaTitle.value, description = content.ui.metaDescrip
 const domain = import.meta.env.PUBLIC_SITE_URL;
 const canonical = domain ? new URL(Astro.url.pathname, domain).href : undefined;
 const provisional = import.meta.env.PUBLIC_SHOW_PROVISIONAL !== 'false';
+const cinematic = Astro.url.pathname === '/';
 const schema = { '@context': 'https://schema.org', '@graph': [ { '@type': 'Organization', name: site.name, ...(domain ? {url: domain} : {}) }, { '@type': 'WebSite', name: site.name, inLanguage: 'pt-BR', ...(domain ? {url: domain} : {}) } ] };
 ---
 <!doctype html>
@@ -15,20 +16,20 @@ const schema = { '@context': 'https://schema.org', '@graph': [ { '@type': 'Organ
   <head>
     <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
     <title>{title}</title><meta name="description" content={description}/>
-    <meta name="theme-color" content="#071318"/>
+    <meta name="theme-color" content={cinematic ? '#061b2e' : '#edf7fb'}/>
     {(noindex || !domain) && <meta name="robots" content="noindex, nofollow"/>}
     {canonical && <link rel="canonical" href={canonical}/>}
     <meta property="og:type" content="website"/><meta property="og:locale" content="pt_BR"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/>
     {domain && <meta property="og:image" content={new URL('/assets/provisional/og.webp', domain).href}/>}
     <meta name="twitter:card" content="summary_large_image"/>
     <script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')}/>
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
+    <link rel="icon" type="image/svg+xml" href="/assets/provisional/brand/htech-mark.svg"/>
     <link rel="preload" href="/fonts/mona-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin/>
   </head>
   <body>
     <a class="skip-link" tabindex="0" href={Astro.url.pathname === '/' ? '#planos' : '#conteudo'}>Pular a animação</a>
-    <header class="site-header">
-      <Brand/>
+    <header class:list={['site-header', { 'palette-cinematic': cinematic }]}>
+      <Brand onDark={cinematic}/>
       <nav class="header-nav" aria-label="Navegação principal">
         <a class="desktop-link" href="/empresas">Para empresas</a>
         <a href="/planos">Ver planos</a>

@@ -9,7 +9,7 @@ Todas as cenas usam a mesma cena Three.js e a mesma timeline pausada. O progress
 | Conectividade | 0,32–0,46 | Câmera orbita o veículo e o núcleo emite sinal. Leituras sem especificações numéricas. | Seu veículo. Conectado a você. |
 | Território | 0,46–0,68 | O carro dá lugar ao marcador vermelho. A rota fictícia em verde se revela em curvas enquanto o ponto acompanha a ponta do traçado e pulsa a cada 1,65 s. No modo estático, o quadro mostra o ponto e a rota com o halo fixo. | Saiba onde está. Onde esteve. Para onde vai. |
 | Planeta | 0,68–0,86 | O mapa dá lugar à Terra noturna, com costas do Natural Earth e luzes de cidades estilizadas. O globo funciona como metáfora e não indica cobertura. | Distância não precisa significar falta de controle. |
-| Marca e contato | 0,86–1 | Globo recua; sinal se condensa em marca provisória em HTML. Abaixo, estrutura comercial estática. | HelpTech Rastreamento. Conectado ao que importa. |
+| Marca e contato | 0,86–1 | O globo recua e revela o SVG da HTech em um plano da cena, com contraste para o fundo marinho. Abaixo, estrutura comercial estática. | HTech Rastreamento. Conectado ao que importa. |
 
 ## Enquadramento
 

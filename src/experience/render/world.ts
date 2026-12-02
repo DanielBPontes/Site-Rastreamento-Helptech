@@ -7,7 +7,8 @@ import { scenes } from '../timeline/scenes';
 import { layerScale, ZoomStack } from '../world/zoom-stack';
 import { createRoadGrid, loadPreviewModels, preparePreviewCar, roadTileSize } from './model-preview';
 
-const SIGNAL = 0xb5f36b;
+const SIGNAL = 0x00a9d9;
+const ROUTE_GREEN = 0xb5f36b;
 const TRACKER_RED = 0xff4048;
 const BEACON_PERIOD_MS = 1_650;
 
@@ -127,7 +128,7 @@ function createVehicle(car?: THREE.Group) {
   const framePoints: number[] = [];
   const sides = [-0.85, 0.85];
   const profile = paint
-    ? [[-2.35, -0.65], [-2.35, -0.08], [-1.22, 0.04], [-0.52, 0.86], [1.78, 0.86], [2.37, 0.29], [2.42, -0.64], [-2.35, -0.65]]
+    ? [[-2.37, -0.68], [-2.36, -0.31], [-1.46, -0.10], [-0.88, 0.68], [0.85, 0.72], [1.92, 0.05], [2.35, -0.22], [2.38, -0.62], [-2.37, -0.68]]
     : [[-2.35, -0.4], [-2.4, 0.05], [-1.35, 0.4], [-0.83, 1.05], [0.65, 1.12], [1.35, 0.38], [2.4, 0.05], [2.35, -0.4], [-2.35, -0.4]];
   for (const z of sides) for (let i = 0; i < profile.length - 1; i++) framePoints.push(...profile[i]!, z, ...profile[i + 1]!, z);
   for (const x of [-1.3, 0, 1.3]) framePoints.push(x, 0.1, -0.85, x, 0.1, 0.85);
@@ -226,7 +227,7 @@ function createCity(roads?: THREE.Group) {
   const routeGeometry = new THREE.BufferGeometry();
   routeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
   routeGeometry.setIndex(indices);
-  const route = mesh(routeGeometry, new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, toneMapped: false }), group);
+  const route = mesh(routeGeometry, new THREE.MeshBasicMaterial({ color: ROUTE_GREEN, transparent: true, toneMapped: false }), group);
   const marker = new THREE.Group();
   group.add(marker);
   mesh(new THREE.CircleGeometry(0.105, 32), new THREE.MeshBasicMaterial({ color: 0x14212a, transparent: true }), marker);
@@ -352,14 +353,23 @@ function createGlobe(atlas?: THREE.Texture): THREE.Group {
   return group;
 }
 
-function createBrand(): THREE.Group {
+function createBrand(image: HTMLImageElement | null): THREE.Group {
   const group = new THREE.Group();
-  const material = new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true });
-  mesh(new RoundedBoxGeometry(0.3, 1.5, 0.2, 3, 0.04), material, group, [-0.55, 0, 0]);
-  mesh(new RoundedBoxGeometry(0.3, 1.5, 0.2, 3, 0.04), material, group, [0.55, 0, 0]);
-  mesh(new RoundedBoxGeometry(0.95, 0.3, 0.2, 3, 0.04), material, group);
-  const ring = mesh(new THREE.TorusGeometry(1.4, 0.008, 6, 96), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.35 }), group);
-  ring.material.userData.baseOpacity = 0.35;
+  if (!image?.naturalWidth) return group;
+
+  // Rasterize at the SVG's intrinsic size, independently of the header's CSS size.
+  const bitmap = image.ownerDocument.createElement('canvas');
+  bitmap.width = image.naturalWidth;
+  bitmap.height = image.naturalHeight;
+  const context = bitmap.getContext('2d');
+  if (!context) return group;
+  context.drawImage(image, 0, 0, bitmap.width, bitmap.height);
+  const logo = new THREE.CanvasTexture(bitmap);
+  logo.colorSpace = THREE.SRGBColorSpace;
+  const width = 4.3;
+  const height = width * image.naturalHeight / image.naturalWidth;
+  const material = new THREE.MeshBasicMaterial({ map: logo, transparent: true, toneMapped: false });
+  mesh(new THREE.PlaneGeometry(width, height), material, group);
   return group;
 }
 
@@ -415,7 +425,7 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
   if (!context) return null;
   const models = showPreviewModels ? await loadPreviewModels() : {};
   const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true, powerPreference: 'high-performance' });
-  renderer.setClearColor(0x071318, 0);
+  renderer.setClearColor(0x061b2e, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.1;
@@ -447,7 +457,8 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
   const roads = createRoadGrid(models);
   const city = createCity(roads);
   const globe = createGlobe(models.globeMap);
-  const brand = createBrand();
+  const brandImage = stage.ownerDocument.querySelector<HTMLImageElement>('[data-brand-stage]');
+  const brand = createBrand(brandImage);
   world.add(device, vehicle.group, city.group, globe, brand);
   const contactTexture = shadowTexture();
   const contact = mesh(new THREE.PlaneGeometry(6, 3.6), new THREE.MeshBasicMaterial({ map: contactTexture, transparent: true, opacity: 0.35, depthWrite: false }), world, [0, -1.35, 0]);
@@ -503,7 +514,7 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
     vehicle.group.rotation.x = carToMap * 0.7;
     fade(vehicle.group, carOpacity);
     vehicle.shell.opacity *= lerp(0.2, 1, smoothstep(0.23, 0.34, p));
-    vehicle.frame.material.opacity *= 1 - smoothstep(0.32, 0.4, p) * 0.85;
+    vehicle.frame.material.opacity *= 1 - smoothstep(0.32, 0.4, p);
     vehicle.core.scale.setScalar(lerp(0.2, 1, integration));
     const signalProgress = smoothstep(0.31, 0.45, p);
     for (let i = 0; i < vehicle.rings.length; i++) {

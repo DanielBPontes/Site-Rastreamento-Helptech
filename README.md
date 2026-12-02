@@ -80,7 +80,7 @@ Sem destino, o formulário valida os campos e informa que nenhum dado foi enviad
 
 Coloque os insumos oficiais em `briefing/marca/` e `briefing/produto/`. Fontes brutas ficam em `assets-src/`; saídas provisórias em `public/assets/provisional/`. Não edite manualmente arquivos gerados: altere o script de origem e regenere. `npm run capture` substitui os estudos de fallback por quadros do WebGL e recusa sobrescrever com fallback estático.
 
-`node scripts/prepare-model-preview.mjs` regenera o SUV e as ruas a partir dos GLB versionados. `node scripts/prepare-night-globe.mjs` regenera a textura do globo a partir dos dados do Natural Earth. Em WebGL, `?modelos=procedurais` abre a variante de comparação.
+`node scripts/prepare-model-preview.mjs` regenera o sedã e as ruas a partir dos GLB versionados. `node scripts/prepare-night-globe.mjs` regenera a textura do globo a partir dos dados do Natural Earth. `node scripts/prepare-brand.mjs` regenera a versão da logo sobre fundo escuro. Em WebGL, `?modelos=procedurais` abre a variante de comparação.
 
 O engine vive em `src/experience/`. As faixas das seis cenas e câmeras ficam no storyboard declarativo. Em desenvolvimento ou com `?test`, `window.__experience` permite `setProgress`, `getProgress`, `waitForIdle`, `getStats` e `getTier`. `?test&tier=0` permite revisar o modo estático. Todos os textos e links principais continuam no HTML inicial.
 
