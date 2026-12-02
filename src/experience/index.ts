@@ -70,7 +70,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     pendingFrame = 0;
     if (destroyed || !world || !inView || document.hidden || reduced || paused) return;
     world.update(state.progress, mobile);
-    world.render();
+    if (world.render(!manualControl)) requestRender();
   }
 
   function requestRender(): void {
@@ -120,6 +120,8 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   const scrollTrigger = ScrollTrigger.create({
     trigger: root, start: 'top top', end: 'bottom bottom', animation: master,
     scrub: reduced ? true : 0.35, invalidateOnRefresh: true,
+    // Refresh can restore timeline progress with callbacks suppressed.
+    onRefresh: syncHUD,
   });
 
   const observer = new IntersectionObserver(([entry]) => {

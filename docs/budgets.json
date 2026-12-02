@@ -6,14 +6,14 @@
       "gzip": 15169
     },
     {
-      "file": "dist/_astro/experience.D4KEWYJw.js",
-      "bytes": 121297,
-      "gzip": 47224
+      "file": "dist/_astro/experience.C_fPiReh.js",
+      "bytes": 121316,
+      "gzip": 47236
     },
     {
-      "file": "dist/_astro/index.astro_astro_type_script_index_0_lang.afgicXfj.js",
+      "file": "dist/_astro/index.astro_astro_type_script_index_0_lang.i3v3VoJL.js",
       "bytes": 2373,
-      "gzip": 1160
+      "gzip": 1155
     },
     {
       "file": "dist/_astro/LeadForm.astro_astro_type_script_index_0_lang.CRZwOPmR.js",
@@ -26,16 +26,16 @@
       "gzip": 6200
     },
     {
-      "file": "dist/_astro/world.DWc_hic9.js",
-      "bytes": 597015,
-      "gzip": 149889
+      "file": "dist/_astro/world.DUha5PXa.js",
+      "bytes": 599487,
+      "gzip": 150951
     }
   ],
-  "initialJavaScriptGzip": 6388,
-  "experienceJavaScriptGzip": 203313,
-  "totalJavaScriptGzip": 224870,
-  "largestChunkGzip": 149889,
-  "assetBytes": 196626,
+  "initialJavaScriptGzip": 6383,
+  "experienceJavaScriptGzip": 204387,
+  "totalJavaScriptGzip": 225939,
+  "largestChunkGzip": 150951,
+  "assetBytes": 172887,
   "limits": {
     "initialGzip": 61440,
     "experienceGzip": 286720,

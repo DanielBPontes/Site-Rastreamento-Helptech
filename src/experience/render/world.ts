@@ -1,11 +1,14 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, smoothstep } from '../timeline/easing';
 import { scenes } from '../timeline/scenes';
 import { layerScale, ZoomStack } from '../world/zoom-stack';
 
 const SIGNAL = 0xb5f36b;
+const TRACKER_RED = 0xff4048;
+const BEACON_PERIOD_MS = 1_650;
 
 function standard(color: number, roughness = 0.4, metalness = 0.5): THREE.MeshStandardMaterial {
   return new THREE.MeshStandardMaterial({ color, roughness, metalness, transparent: true });
@@ -85,19 +88,20 @@ function sideShape(): THREE.Shape {
 function createVehicle(): { group: THREE.Group; shell: THREE.MeshPhysicalMaterial; frame: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>; core: THREE.Mesh; rings: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] } {
   const group = new THREE.Group();
   const shell = new THREE.MeshPhysicalMaterial({ color: 0x354952, roughness: 0.3, metalness: 0.76, clearcoat: 0.65, clearcoatRoughness: 0.25, transparent: true });
-  const bodyGeometry = new THREE.ExtrudeGeometry(sideShape(), { depth: 1.66, bevelEnabled: true, bevelSize: 0.1, bevelThickness: 0.1, bevelSegments: 3, steps: 1, curveSegments: 12 });
+  const bodyGeometry = new THREE.ExtrudeGeometry(sideShape(), { depth: 1.66, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 5, steps: 1, curveSegments: 16 });
   bodyGeometry.translate(0, 0, -0.83);
-  mesh(bodyGeometry, shell, group);
+  mesh(toCreasedNormals(bodyGeometry), shell, group);
 
   const cabinShape = new THREE.Shape();
   cabinShape.moveTo(-1.35, 0.38);
   cabinShape.lineTo(1.35, 0.38);
-  cabinShape.lineTo(0.65, 1.12);
-  cabinShape.quadraticCurveTo(-0.1, 1.32, -0.83, 1.05);
+  cabinShape.lineTo(0.76, 1.03);
+  cabinShape.quadraticCurveTo(0.65, 1.16, 0.47, 1.17);
+  cabinShape.quadraticCurveTo(-0.18, 1.29, -0.75, 1.07);
   cabinShape.closePath();
-  const cabinGeometry = new THREE.ExtrudeGeometry(cabinShape, { depth: 1.32, bevelEnabled: true, bevelSize: 0.07, bevelThickness: 0.08, bevelSegments: 3, steps: 1 });
+  const cabinGeometry = new THREE.ExtrudeGeometry(cabinShape, { depth: 1.32, bevelEnabled: true, bevelSize: 0.08, bevelThickness: 0.10, bevelSegments: 5, steps: 1 });
   cabinGeometry.translate(0, 0, -0.66);
-  mesh(cabinGeometry, standard(0x142730, 0.14, 0.7), group);
+  mesh(toCreasedNormals(cabinGeometry), standard(0x142730, 0.22, 0.7), group);
 
   const rubber = standard(0x10191d, 0.92, 0.08);
   const rim = standard(0x7b8b90, 0.26, 0.86);
@@ -134,18 +138,18 @@ function createVehicle(): { group: THREE.Group; shell: THREE.MeshPhysicalMateria
   return { group, shell, frame, core, rings };
 }
 
-function createCity(): { group: THREE.Group; route: THREE.Line; marker: THREE.Group } {
+function createCity() {
   const group = new THREE.Group();
   const streetPoints: number[] = [];
   // Deliberately invented city mesh. No external map tiles or real tracking data.
   for (let i = -11; i <= 11; i++) {
-    const x = i * 0.29;
+    const x = i * 0.29 + Math.sin(i * 1.1) * 0.055;
     const radius = Math.sqrt(Math.max(0, 3.5 ** 2 - x ** 2));
     const bend = Math.sin(i * 0.8) * 0.17;
     streetPoints.push(x, -radius, 0, x + bend, 0, 0, x + bend, 0, 0, x - 0.13, radius, 0);
     streetPoints.push(-radius, x, 0, 0, x + bend, 0, 0, x + bend, 0, radius, x + 0.13, 0);
   }
-  line(streetPoints, lineMaterial(0x51656c, 0.65), group, true);
+  line(streetPoints, lineMaterial(0x51656c, 0.48), group, true);
   const avenues: number[] = [];
   for (let i = -1; i <= 1; i++) {
     const offset = i * 1.2;
@@ -153,7 +157,7 @@ function createCity(): { group: THREE.Group; route: THREE.Line; marker: THREE.Gr
   }
   line(avenues, lineMaterial(0x7f9294, 0.65), group, true);
 
-  const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.025), standard(0x213239, 0.9, 0.1), 180);
+  const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.025), standard(0x182a32, 0.9, 0.1), 180);
   const dummy = new THREE.Object3D();
   let count = 0;
   for (let y = -6; y <= 6 && count < 180; y++) for (let x = -7; x <= 7 && count < 180; x++) {
@@ -161,23 +165,45 @@ function createCity(): { group: THREE.Group; route: THREE.Line; marker: THREE.Gr
     const py = y * 0.36 + 0.14;
     if (px * px + py * py > 9.3 || (x + y) % 7 === 0) continue;
     dummy.position.set(px, py, -0.04);
-    dummy.scale.set(0.7 + ((x * x + y * y) % 3) * 0.25, 1, 1);
+    dummy.scale.set(0.55 + ((x * x + y * y) % 4) * 0.17, 0.55 + ((x * x + 3 * y * y) % 5) * 0.14, 1);
     dummy.updateMatrix();
     blocks.setMatrixAt(count++, dummy.matrix);
   }
   blocks.count = count;
   group.add(blocks);
 
-  const path = [-2.9, -1.15, 0.04, -2.1, -0.75, 0.04, -1.3, -0.3, 0.04, -0.55, 0.08, 0.04, 0.05, 0.41, 0.04, 0.07, 1.1, 0.04, 0.65, 1.43, 0.04, 1.38, 1.76, 0.04];
-  const route = line(path, lineMaterial(SIGNAL, 0.95), group);
+  const path = [
+    [-2.9, -1.15], [-2.1, -0.75], [-1.3, -0.3], [-0.55, 0.08],
+    [0.05, 0.41], [0.07, 1.1], [0.65, 1.43], [1.38, 1.76],
+  ] as const;
+  const curve = new THREE.CatmullRomCurve3(path.map(([x, y]) => new THREE.Vector3(x, y, 0.04)));
+  const routePoints = curve.getSpacedPoints(120);
+  const positions: number[] = [];
+  const indices: number[] = [];
+  // A flat ribbon keeps the route visible at mobile DPRs. Each segment can be
+  // revealed in either scroll direction, with the marker on the same sample.
+  for (const [index, point] of routePoints.entries()) {
+    const previous = routePoints[Math.max(0, index - 1)]!;
+    const next = routePoints[Math.min(routePoints.length - 1, index + 1)]!;
+    const halfWidth = new THREE.Vector2(previous.y - next.y, next.x - previous.x).setLength(0.017);
+    positions.push(point.x + halfWidth.x, point.y + halfWidth.y, point.z);
+    positions.push(point.x - halfWidth.x, point.y - halfWidth.y, point.z);
+    if (index > 0) {
+      const first = (index - 1) * 2;
+      indices.push(first, first + 1, first + 2, first + 1, first + 3, first + 2);
+    }
+  }
+  const routeGeometry = new THREE.BufferGeometry();
+  routeGeometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  routeGeometry.setIndex(indices);
+  const route = mesh(routeGeometry, new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, toneMapped: false }), group);
   const marker = new THREE.Group();
   group.add(marker);
-  marker.position.set(0.05, 0.41, 0.06);
-  mesh(new THREE.CircleGeometry(0.09, 32), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true }), marker);
-  const markerHalo = mesh(new THREE.RingGeometry(0.18, 0.19, 48), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false }), marker);
-  markerHalo.material.userData.baseOpacity = 0.6;
+  mesh(new THREE.CircleGeometry(0.105, 32), new THREE.MeshBasicMaterial({ color: 0x14212a, transparent: true }), marker);
+  const core = mesh(new THREE.CircleGeometry(0.079, 32), new THREE.MeshBasicMaterial({ color: TRACKER_RED, transparent: true, toneMapped: false }), marker, [0, 0, 0.003]);
+  const halo = mesh(new THREE.RingGeometry(0.12, 0.144, 48), new THREE.MeshBasicMaterial({ color: TRACKER_RED, transparent: true, toneMapped: false }), marker);
   group.rotation.set(-0.2, 0.05, -0.2);
-  return { group, route, marker };
+  return { group, route, routePoints, marker, core, halo };
 }
 
 type GeoPoint = readonly [number, number];
@@ -300,7 +326,7 @@ export type WorldRenderer = {
   warmup(): Promise<void>;
   update(progress: number, mobile: boolean): void;
   resize(): void;
-  render(): void;
+  render(animateBeacon?: boolean): boolean;
   getStats(): RenderStats;
   getTier(): number;
   dispose(): void;
@@ -348,6 +374,7 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
   const contact = mesh(new THREE.PlaneGeometry(6, 3.6), new THREE.MeshBasicMaterial({ map: contactTexture, transparent: true, opacity: 0.35, depthWrite: false }), world, [0, -1.35, 0]);
   contact.rotation.x = -Math.PI / 2;
   const zoom = new ZoomStack();
+  let mapOpacity = 0;
   let currentProgress = 0;
   let mobile = window.innerWidth < 768;
   let tier = navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4 ? 1 : 2;
@@ -406,15 +433,18 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
       ring.material.opacity *= smoothstep(0.3 + i * 0.018, 0.36 + i * 0.018, p);
     }
 
-    const mapOpacity = smoothstep(0.47, 0.53, p) * (1 - smoothstep(0.69, 0.75, p));
+    mapOpacity = smoothstep(0.47, 0.53, p) * (1 - smoothstep(0.69, 0.75, p));
     // Compress the exposed scale within each layer's useful range. Physical
     // decades remain in ZoomStack; world coordinates stay close to the origin.
     const mapScale = 0.78 * layerScale(Math.max(0, zoom.zoomLog - 1.6) * 0.035, 0);
     city.group.scale.setScalar(mapScale);
+    city.group.rotation.x = lerp(-0.29, -0.15, smoothstep(0.48, 0.68, p));
     city.group.rotation.z = lerp(-0.2, 0.08, smoothstep(0.49, 0.71, p));
     fade(city.group, mapOpacity);
-    city.route.geometry.setDrawRange(0, Math.max(2, Math.ceil(8 * smoothstep(0.54, 0.65, p))));
-    city.marker.scale.setScalar(lerp(1.3, 0.85, smoothstep(0.49, 0.68, p)));
+    const routeStep = Math.round((city.routePoints.length - 1) * smoothstep(0.52, 0.65, p));
+    city.route.geometry.setDrawRange(0, routeStep * 6);
+    city.marker.position.copy(city.routePoints[routeStep]!);
+    city.marker.position.z += 0.025;
 
     const globeEnter = smoothstep(0.69, 0.755, p);
     fade(globe, globeEnter * (1 - smoothstep(0.86, 0.94, p)));
@@ -427,9 +457,16 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
     contact.material.opacity = 0.35 * (1 - smoothstep(0.4, 0.49, p));
   }
 
-  function render(): void {
-    if (disposed) return;
+  function render(animateBeacon = false): boolean {
+    if (disposed) return false;
     const now = performance.now();
+    const pulseActive = animateBeacon && city.group.visible && currentProgress >= 0.49 && currentProgress <= 0.68;
+    if (city.group.visible) {
+      const phase = pulseActive ? (now % BEACON_PERIOD_MS) / BEACON_PERIOD_MS : 0.3;
+      city.halo.scale.setScalar(1 + 1.4 * phase);
+      city.halo.material.opacity = mapOpacity * (1 - phase) ** 2 * 0.8;
+      city.core.material.opacity = mapOpacity * (0.78 + 0.22 * Math.cos(Math.PI * phase) ** 2);
+    }
     const gap = now - previousFrame;
     if (previousFrame && gap >= 1 && gap < 100) {
       frameTimes.push(gap);
@@ -446,6 +483,7 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
       if (!lastSlowFrame) lastSlowFrame = now;
       if (tier > 1 && now - lastSlowFrame > 2000) { tier = 1; resize(); }
     } else lastSlowFrame = 0;
+    return pulseActive;
   }
 
   function getStats(): RenderStats {

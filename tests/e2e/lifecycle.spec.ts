@@ -31,3 +31,20 @@ test('histórico e preferência dinâmica preservam o ciclo de vida da experiên
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await expect.poll(() => page.evaluate(() => window.__experience!.getTier())).toBeGreaterThan(0);
 });
+
+test('mapa pulsa parado e preserva o quadro ao reduzir movimento durante o scroll', async ({ page }) => {
+  await page.goto('/?test');
+  await ready(page);
+  await page.locator('#experiencia').evaluate((section) => {
+    window.scrollTo(0, (section.clientHeight - innerHeight) * .64);
+  });
+  await expect.poll(() => page.evaluate(() => window.__experience!.getProgress())).toBeCloseTo(.64, 2);
+  const countFrames = () => page.evaluate(() => Number(window.__experience!.getStats().frames));
+  const initialFrames = await countFrames();
+  await expect.poll(countFrames).toBeGreaterThan(initialFrames + 5);
+
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('#experiencia')).toHaveAttribute('data-mode', 'reduced');
+  await expect(page.locator('#experiencia')).toHaveAttribute('data-scene', '3');
+  await expect(page.locator('[data-poster] img')).toHaveAttribute('src', /scene-4(?:-mobile)?\.webp$/);
+});

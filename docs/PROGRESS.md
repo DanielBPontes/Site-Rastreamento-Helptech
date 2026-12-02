@@ -31,3 +31,9 @@
 - Capítulos medidos em 44 × 44 px no mobile, sem overflow. WebKit exigiu tabindex="0" explícito no skip link; teste original passou após a correção.
 - Lighthouse executado após o espaço livre aumentar com o encerramento do servidor. Relatórios em docs/lighthouse e resumo em lighthouse-summary.json. Nomes acessíveis da marca/capítulos corrigidos após achado dessa medição.
 - Trace completo, leitor de tela e aparelhos reais continuam não verificados. Disco C: chegou a aproximadamente 20 MB livres; limpeza de relatórios temporários foi rejeitada automaticamente e não contornada.
+
+## Ajuste visual do mapa
+
+- O ponto vermelho segue a ponta da rota verde suavizada. As quadras ganharam tamanhos variados e a carroceria recebeu arestas mais suaves.
+- O navegador local validou ida e volta da rota, pulso com o scroll parado, pausa, parada do pulso fora do mapa e pôster correto ao ativar movimento reduzido.
+- Os quadros WebGL de integração, conexão e mapa foram regenerados em desktop e mobile. As referências de modelos estão em `CREDITS.md`.

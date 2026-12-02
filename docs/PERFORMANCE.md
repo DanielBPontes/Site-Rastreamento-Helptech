@@ -31,7 +31,7 @@ Nos onze pontos de progresso capturados em desktop, 390×844 e 360×800, o maior
 
 `npm run build` gera `docs/budgets.json` com bytes dos chunks gzip e assets. Esse arquivo registra os números atuais do build; não é uma medição de rede 4G ou Core Web Vitals de campo. LCP, INP e CLS no percentil 75 de visitantes ainda não existem nesta prévia local.
 
-Build final observado: 6.388 bytes de JavaScript inicial gzip e 203.313 bytes no conjunto de chunks diferidos da experiência; 196.626 bytes de assets visuais exportados. O módulo Three.js produz aviso genérico do Vite por exceder 500 kB sem compressão, mas seu gzip e o conjunto diferido ficam dentro do orçamento de 280 KiB.
+Os valores do build atual ficam em `docs/budgets.json`. O módulo Three.js produz aviso genérico do Vite por exceder 500 kB sem compressão, mas seu gzip e o conjunto diferido ficam dentro do orçamento de 280 KiB. As tabelas de hardware e Lighthouse são da rodada anterior ao ajuste do mapa. A revisão seguinte confirmou que o pulso funciona com o mapa parado e cessa ao sair da cena, pausar ou ativar movimento reduzido em desktop e mobile emulado.
 
 ## Navegadores, acessibilidade e comportamento
 

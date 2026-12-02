@@ -20,7 +20,7 @@
 - Gate de assets finais depende de medição em equipamento e celulares reais. Entrega avança até protótipo procedural executável, sem declarar V1 final ou esse gate aprovado. A estrutura comercial foi preparada para tornar a cópia local revisável, sem liberar produção.
 - Mapa é malha autoral inventada; globo usa contornos estilizados autorais, sem OSM, Natural Earth ou NASA. São estudos provisórios. São Paulo é a posição conceitual do marcador (-46.63, -23.55); não representa cobertura nem cidade-base confirmada.
 - Iluminação RoomEnvironment e shaders locais; sem modelos baixados ou recursos de CDN. Fallbacks capturados da própria cena serão gerados pelo pipeline.
-- Sem movimento automático contínuo nesta etapa; cada quadro depende do scroll. Pausa alterna a visão por quadros estáticos. Isso reduz consumo quando o visitante está parado.
+- Em 02/12/2026, adotamos vermelho para distinguir a posição atual do traçado verde na cena do mapa. O halo pulsa lentamente com o mapa visível. Pausa, modo estático e movimento reduzido mostram o quadro fixo, e as demais cenas renderizam conforme a rolagem.
 - Tiers provisórios usam limites conservadores e medição direta. detect-gpu está instalado, mas seus benchmarks ainda não foram incorporados; não há requisição externa e não se afirma classificação validada de GPU. Tier 3 não é habilitado nesta cópia.
 - SEO sem domínio aprovado permanece noindex e robots bloqueado; sitemap não inventa domínio. Isso mantém pendente a pontuação SEO de produção.
 - CSP permite estilos inline para transforms GSAP. Scripts executáveis ficam externos no mesmo domínio. Ao configurar webhook, liberar apenas a origem aprovada em connect-src nos exemplos de hospedagem.

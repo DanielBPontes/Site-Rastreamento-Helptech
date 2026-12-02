@@ -25,6 +25,13 @@ Dispositivo estilizado, veículo genérico, estrutura de linhas, mapa de greybox
 
 Rotas e telemetria do protótipo são fictícias, identificadas como simulação ilustrativa. Nesta etapa não foram incorporados dados OpenStreetMap, Natural Earth ou texturas NASA Black Marble. Esses recursos do pipeline final exigirão atribuição e registro próprios quando forem efetivamente adicionados.
 
+## Modelos candidatos para uma próxima revisão
+
+- **Carro.** O [Cars Bundle de Quaternius](https://poly.pizza/bundle/Cars-Bundle-FE5IWe6OMk) oferece carros em GLB sob CC0. Para testar um arquivo individual, o [Car Hatchback de Kay Lousberg](https://poly.pizza/m/BG0KAhmGDt) está em glTF e também usa CC0. Escolher uma carroceria genérica, sem marca de fabricante.
+- **Mapa fictício.** O [City Kit (Roads) de Kenney](https://kenney-assets.itch.io/city-kit-roads) usa CC0 e traz vias e cruzamentos em glTF. Uma pequena seleção de peças é suficiente para complementar o mapa sem pesar a cena.
+
+Estes são candidatos para avaliação. Os modelos em uso continuam procedurais.
+
 ## Ferramentas de desenvolvimento
 
 | Pacote | Versão | Licença |

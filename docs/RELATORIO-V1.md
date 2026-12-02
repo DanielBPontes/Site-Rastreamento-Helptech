@@ -51,6 +51,8 @@ As capturas PNG ficam preservadas nesta cópia local e fora do índice Git para 
 
 ## Pendências e próximo passo
 
+O ajuste local do mapa usa um ponto vermelho pulsante na ponta da rota verde, curvas mais suaves e quadras de tamanhos variados. A carroceria provisória teve o acabamento suavizado. O storyboard e os créditos registram as referências de modelos para futuras revisões. As métricas de Lighthouse e hardware acima correspondem à rodada anterior a esse ajuste.
+
 Enviar os insumos listados em [PENDENCIAS.md](PENDENCIAS.md): identidade e fotos/dimensões, funcionalidades confirmadas, condições comerciais, contatos, domínio e documentos jurídicos. Medir em hardware e aparelhos reais antes de substituir os estudos por assets finais. Depois completar o pipeline geográfico/3D, repetir medições e testes no conteúdo aprovado e obter aprovação explícita antes de qualquer publicação.
 
 Para abrir a cópia: `npm run dev`, depois `http://127.0.0.1:4321/`. Instruções completas e hospedagem futura estão no README.
