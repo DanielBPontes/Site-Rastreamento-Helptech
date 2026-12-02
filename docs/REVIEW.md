@@ -11,6 +11,7 @@
 - Identidade e geometrias autorais listadas em assetApprovals, ainda provisórias.
 - Alvos de capítulos no mobile aumentados para 44 × 44 px; link de pular continua como primeiro foco da página.
 - WebKit pulava links implícitos na navegação por Tab. tabindex="0" explícito no skip link mantém o primeiro foco como exigido; comportamento reproduzido antes da correção.
+- Lighthouse identificou que os nomes acessíveis não continham exatamente a marca visível e os números 01–06. O link da marca agora deriva o nome do conteúdo e os capítulos incluem a numeração visível; o audit passou após a correção.
 
 ## Limite conhecido
 

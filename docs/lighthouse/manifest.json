@@ -1,0 +1,41 @@
+[
+  {
+    "url": "http://127.0.0.1:4322/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Felipe Help Tech\\Documents\\RASTREAMENTO HT\\docs\\lighthouse\\127_0_0_1--2026_12_02_16_46_55.report.html",
+    "jsonPath": "C:\\Users\\Felipe Help Tech\\Documents\\RASTREAMENTO HT\\docs\\lighthouse\\127_0_0_1--2026_12_02_16_46_55.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.63,
+      "agentic-browsing": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:4322/planos/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Felipe Help Tech\\Documents\\RASTREAMENTO HT\\docs\\lighthouse\\127_0_0_1-planos_-2026_12_02_16_47_10.report.html",
+    "jsonPath": "C:\\Users\\Felipe Help Tech\\Documents\\RASTREAMENTO HT\\docs\\lighthouse\\127_0_0_1-planos_-2026_12_02_16_47_10.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.63,
+      "agentic-browsing": 1
+    }
+  },
+  {
+    "url": "http://127.0.0.1:4322/contato/",
+    "isRepresentativeRun": true,
+    "htmlPath": "C:\\Users\\Felipe Help Tech\\Documents\\RASTREAMENTO HT\\docs\\lighthouse\\127_0_0_1-contato_-2026_12_02_16_47_25.report.html",
+    "jsonPath": "C:\\Users\\Felipe Help Tech\\Documents\\RASTREAMENTO HT\\docs\\lighthouse\\127_0_0_1-contato_-2026_12_02_16_47_25.report.json",
+    "summary": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 0.63,
+      "agentic-browsing": 1
+    }
+  }
+]

@@ -31,7 +31,8 @@ Data: 02/12/2026. Escopo executado: protótipo local revisável do prompt origin
 - Medição local com Chrome 158 e Intel UHD Graphics 630, 1440 × 900, DPR 1: aproximadamente 60,1 FPS nas seis cenas; p95 de 16,7–16,8 ms. CPU 4×: 53,0–57,9 FPS; p95 de até 33,4 ms. São amostras curtas locais, não resultados de campo ou certificação de desempenho móvel.
 - Resultados detalhados de navegador, acessibilidade, transferências e limitações estão em [PERFORMANCE.md](PERFORMANCE.md). As correções da revisão independente estão em [REVIEW.md](REVIEW.md).
 - Android/iPhone físicos, navegadores embutidos, leitor de tela real, INP de campo e VRAM em MB não foram medidos. O gate 6 permanece pendente e a folga de 30% exigida pelo prompt não foi comprovada.
-- Limite do ambiente: disco C: chegou a cerca de 20 MB livres. Novos downloads e traces grandes foram evitados. A revisão automática rejeitou a exclusão das pastas geradas test-results/playwright-report com a resposta “blocked by policy”; a ação não foi contornada. Lighthouse completo não foi certificado nesta execução.
+- Lighthouse final em mobile simulado, uma rodada por URL: Performance, Acessibilidade e Boas práticas 100 em `/`, `/planos/` e `/contato/`. LCP de 951–1.092 ms; CLS de até 0,00064. SEO 63 pelo bloqueio deliberado de indexação; LHCI termina com exit 1 por essa asserção. Não é medição de campo ou aprovação de hardware real.
+- Limite do ambiente: disco C: chegou a cerca de 20 MB livres. Novos downloads e traces grandes foram evitados. A revisão automática rejeitou a exclusão das pastas geradas test-results/playwright-report com a resposta “blocked by policy”; a ação não foi contornada. Após encerrar o servidor de desenvolvimento, o espaço aumentou para cerca de 219 MB e permitiu a rodada Lighthouse.
 
 ## Capturas revisáveis
 
@@ -50,6 +51,6 @@ As capturas PNG ficam preservadas nesta cópia local e fora do índice Git para 
 
 ## Pendências e próximo passo
 
-Enviar os insumos listados em [PENDENCIAS.md](PENDENCIAS.md): identidade e fotos/dimensões, funcionalidades confirmadas, condições comerciais, contatos, domínio e documentos jurídicos. Medir em hardware e aparelhos reais antes de substituir os estudos por assets finais. Depois completar o pipeline geográfico/3D e Lighthouse, repetir os testes e obter aprovação explícita antes de qualquer publicação.
+Enviar os insumos listados em [PENDENCIAS.md](PENDENCIAS.md): identidade e fotos/dimensões, funcionalidades confirmadas, condições comerciais, contatos, domínio e documentos jurídicos. Medir em hardware e aparelhos reais antes de substituir os estudos por assets finais. Depois completar o pipeline geográfico/3D, repetir medições e testes no conteúdo aprovado e obter aprovação explícita antes de qualquer publicação.
 
 Para abrir a cópia: `npm run dev`, depois `http://127.0.0.1:4321/`. Instruções completas e hospedagem futura estão no README.

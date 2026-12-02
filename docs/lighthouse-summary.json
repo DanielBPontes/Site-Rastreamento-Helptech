@@ -1,0 +1,42 @@
+{
+  "runsPerURL": 1,
+  "seoExpectedFailure": "Previa noindex sem dominio aprovado",
+  "results": [
+    {
+      "measuredAt": "2026-12-02T16:46:55.393Z",
+      "url": "http://127.0.0.1:4322/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.63,
+      "lcpMs": 951.3690999999999,
+      "cls": 0.0006373649729053529,
+      "tbtMs": 12.657725000000028,
+      "labelContentMatch": 1
+    },
+    {
+      "measuredAt": "2026-12-02T16:47:10.251Z",
+      "url": "http://127.0.0.1:4322/planos/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.63,
+      "lcpMs": 1021.8330000000001,
+      "cls": 0,
+      "tbtMs": 59,
+      "labelContentMatch": null
+    },
+    {
+      "measuredAt": "2026-12-02T16:47:25.702Z",
+      "url": "http://127.0.0.1:4322/contato/",
+      "performance": 1,
+      "accessibility": 1,
+      "bestPractices": 1,
+      "seo": 0.63,
+      "lcpMs": 1091.5884,
+      "cls": 0,
+      "tbtMs": 37,
+      "labelContentMatch": null
+    }
+  ]
+}

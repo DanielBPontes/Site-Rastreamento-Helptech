@@ -66,4 +66,14 @@ As 22 capturas ficam em `docs/screenshots/chromium/` e `docs/screenshots/mobile/
 
 ## Lighthouse
 
-`lighthouserc.json` contém as metas e três rodadas por URL. Lighthouse não foi executado nesta entrega devido ao espaço de disco disponível, portanto nenhuma nota ou aprovação é declarada. Falhas futuras de SEO causadas por `noindex` na prévia devem ser registradas, sem remover a proteção de indexação apenas para obter nota.
+Depois de encerrar o servidor de desenvolvimento, o espaço livre aumentou para aproximadamente 219 MB, permitindo Lighthouse no build estático. A configuração mantém três rodadas por padrão; esta execução usou uma rodada por URL com `lhci autorun --collect.numberOfRuns=1`, em mobile simulado e Chrome local. Houve uma rodada inicial e outra após corrigir os nomes acessíveis da marca/capítulos; a tabela contém a rodada final.
+
+| Página | Performance | Acessibilidade | Boas práticas | SEO | LCP | CLS | TBT |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `/` | 100 | 100 | 100 | 63 | 951 ms | 0,00064 | 12,7 ms |
+| `/planos/` | 100 | 100 | 100 | 63 | 1.022 ms | 0 | 59 ms |
+| `/contato/` | 100 | 100 | 100 | 63 | 1.092 ms | 0 | 37 ms |
+
+O comando terminou com exit 1 apenas pela asserção SEO >=95 nas três URLs: a prévia está bloqueada para indexação por `noindex`, de forma deliberada. Não removemos essa proteção para elevar nota. As demais asserções configuradas passaram. O audit adicional de coerência entre rótulo visível e nome acessível revelou um problema na rodada inicial; foi corrigido e ficou aprovado ou não aplicável na rodada final.
+
+Evidências: `docs/lighthouse-summary.json`, `docs/lighthouse/manifest.json` e relatórios HTML/JSON correspondentes. LCP/CLS/TBT são de laboratório, uma rodada por URL; não representam o percentil 75 real, INP ou certificação de desempenho em aparelhos móveis. O gate final de hardware continua pendente.

@@ -56,6 +56,8 @@ npm run test:perf
 
 O Lighthouse serve `dist/` na porta 4322, faz três rodadas por URL e grava relatórios em `docs/lighthouse/`. A configuração cobra Performance 85 na home e 95 nas páginas comerciais, além de 95 em acessibilidade, boas práticas e SEO. O modo local sem domínio aprovado usa `noindex`; isso pode reprovar a meta de SEO de produção. Métricas headless e Lighthouse não comprovam INP de campo nem desempenho em Android/iPhone físicos. Os resultados e limites devem constar em `docs/PERFORMANCE.md`.
 
+Nesta entrega foram executadas rodadas com `--collect.numberOfRuns=1`: a final marcou 100 em Performance, Acessibilidade e Boas práticas nas três páginas; SEO ficou em 63 por noindex, gerando exit 1 esperado nessa asserção. Consulte `docs/lighthouse-summary.json`. Os servidores temporários de QA foram encerrados; use `npm run dev` para reabrir a prévia.
+
 As medições por cena usam o mesmo `PLAYWRIGHT_CHANNEL` opcional. Com espaço suficiente, `PERF_TRACE=true` ativa um trace CDP gravado diretamente em `docs/perf/experience-cpu-N.trace.json.gz`; por padrão são geradas apenas as métricas JSON.
 
 ## Conteúdo, contatos e aprovação

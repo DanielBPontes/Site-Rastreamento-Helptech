@@ -22,7 +22,7 @@ const chapters = ['O dispositivo', 'A integração', 'A conexão', 'O percurso',
       </div>
       <div class="object-caption" aria-hidden="true"><span class="caption-cross">+</span><span data-scene-label>Dispositivo conceitual</span><span class="caption-rule"></span>{provisional && <span class="provisional-badge">PROVISÓRIO</span>}</div>
       <div class="experience-bottom">
-        <nav class="chapters" aria-label="Capítulos da experiência">{chapters.map((label,index)=><a href={`#cena-${index + 1}`} data-chapter={index} aria-label={`Cena ${index+1}: ${label}`} aria-current={index===0?'step':undefined}><span>{String(index + 1).padStart(2,'0')}</span><span class="chapter-label">{label}</span></a>)}</nav>
+        <nav class="chapters" aria-label="Capítulos da experiência">{chapters.map((label,index)=><a href={`#cena-${index + 1}`} data-chapter={index} aria-label={`${String(index + 1).padStart(2,'0')} ${label}`} aria-current={index===0?'step':undefined}><span>{String(index + 1).padStart(2,'0')}</span>{' '}<span class="chapter-label">{label}</span></a>)}</nav>
         <div class="experience-tools"><span data-mode-label>Experiência interativa</span><button data-pause type="button" aria-label="Pausar animação" aria-pressed="false"><svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4 3h2v10H4zm6 0h2v10h-2z"/></svg></button><a href="#planos" aria-label="Pular para planos">Pular experiência</a></div>
       </div>
       <div class="film-track" aria-hidden="true"><span data-progress></span></div>

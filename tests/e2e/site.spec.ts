@@ -31,7 +31,7 @@ test('páginas acessíveis, sem erros de execução ou overflow', async ({ page 
     expect(overflow, `overflow em ${route}`).toBe(false);
     if (route === '/') await assertChapterTargets(page);
     const { violations } = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze();
-    expect(violations.filter(item => ['serious', 'critical'].includes(item.impact ?? '')), `axe em ${route}: ${JSON.stringify(violations)}`).toEqual([]);
+    expect(violations.filter(item => ['serious', 'critical'].includes(item.impact ?? '') || item.id === 'label-content-name-mismatch'), `axe em ${route}: ${JSON.stringify(violations)}`).toEqual([]);
   }
   expect(errors).toEqual([]);
 });
