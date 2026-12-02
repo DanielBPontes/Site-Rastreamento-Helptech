@@ -27,6 +27,8 @@ Evidências: `docs/perf/experience-cpu-1.json` e `docs/perf/experience-cpu-4.jso
 
 ## Complexidade e transferência
 
+Na prévia local com o carro do Quaternius e as duas peças do Kenney, os modelos comprimidos e o atlas somaram 52.361 bytes. Os módulos de rua formam dois lotes de instâncias. Nos quadros medidos, a cena de conexão usou 18 draw calls e 6.076 triângulos, e o mapa usou 8 draw calls e 2.466 triângulos. O build manteve o pacote diferido em aproximadamente 219 KiB gzip. Chrome, Firefox e WebKit carregaram os modelos pelo IP interno. No Chrome, a versão procedural também funcionou sem buscar os modelos e simulando indisponibilidade dos arquivos.
+
 Nos onze pontos de progresso capturados em desktop, 390×844 e 360×800, o maior valor observado foi 28 draw calls e 11.236 triângulos. O contador registrou três texturas. Esses valores estão abaixo dos tetos geométricos do protótipo, mas a quantidade de texturas não mede bytes de VRAM; memória GPU em MB não foi quantificada.
 
 `npm run build` gera `docs/budgets.json` com bytes dos chunks gzip e assets. Esse arquivo registra os números atuais do build; não é uma medição de rede 4G ou Core Web Vitals de campo. LCP, INP e CLS no percentil 75 de visitantes ainda não existem nesta prévia local.

@@ -21,16 +21,16 @@ Licença SIL completa acompanha os arquivos em `public/fonts/OFL.txt`. O transco
 
 ## Modelos e ilustrações provisórios
 
-Dispositivo estilizado, veículo genérico, estrutura de linhas, mapa de greybox, esfera e símbolo temporário são geometrias/ilustrações procedurais criadas especificamente neste projeto por código. Não reproduzem fabricante ou local real de instalação. Não derivam de modelos baixados. São provisórios e dependem de aprovação/substituição pelos insumos da HelpTech.
+O dispositivo estilizado, a estrutura de linhas, o globo, o símbolo temporário e as versões procedurais do veículo e da malha urbana foram criados por código neste projeto. As peças importadas usadas na prévia local são descritas abaixo. Os modelos continuam provisórios.
 
 Rotas e telemetria do protótipo são fictícias, identificadas como simulação ilustrativa. Nesta etapa não foram incorporados dados OpenStreetMap, Natural Earth ou texturas NASA Black Marble. Esses recursos do pipeline final exigirão atribuição e registro próprios quando forem efetivamente adicionados.
 
-## Modelos candidatos para uma próxima revisão
+## Modelos da prévia local
 
-- **Carro.** O [Cars Bundle de Quaternius](https://poly.pizza/bundle/Cars-Bundle-FE5IWe6OMk) oferece carros em GLB sob CC0. Para testar um arquivo individual, o [Car Hatchback de Kay Lousberg](https://poly.pizza/m/BG0KAhmGDt) está em glTF e também usa CC0. Escolher uma carroceria genérica, sem marca de fabricante.
-- **Mapa fictício.** O [City Kit (Roads) de Kenney](https://kenney-assets.itch.io/city-kit-roads) usa CC0 e traz vias e cruzamentos em glTF. Uma pequena seleção de peças é suficiente para complementar o mapa sem pesar a cena.
+- **Carro.** `NormalCar1`, do [Cars Pack de Quaternius](https://quaternius.com/packs/cars.html), obtido pelo [GLB publicado no Poly Pizza](https://poly.pizza/m/Cz6yDaUcM9). CC0. A prévia usa uma pintura azul acinzentada e escala adaptada à cena.
+- **Mapa fictício.** `road-straight` e `road-crossroad` do [City Kit (Roads) 2.2, publicado por Kenney](https://opengameart.org/content/city-kit-roads). CC0. As duas peças e o atlas compartilhado vêm do kit. A licença fornecida acompanha os arquivos.
 
-Estes são candidatos para avaliação. Os modelos em uso continuam procedurais.
+As três geometrias são comprimidas no preparo da prévia. Os modelos importados ficam na pasta provisória. Em WebGL, `?modelos=procedurais` permite comparar o carro e o mapa anteriores.
 
 ## Ferramentas de desenvolvimento
 

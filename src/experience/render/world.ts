@@ -5,6 +5,7 @@ import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { lerp, smoothstep } from '../timeline/easing';
 import { scenes } from '../timeline/scenes';
 import { layerScale, ZoomStack } from '../world/zoom-stack';
+import { createRoadGrid, loadPreviewModels, preparePreviewCar, roadTileSize } from './model-preview';
 
 const SIGNAL = 0xb5f36b;
 const TRACKER_RED = 0xff4048;
@@ -85,8 +86,7 @@ function sideShape(): THREE.Shape {
   return shape;
 }
 
-function createVehicle(): { group: THREE.Group; shell: THREE.MeshPhysicalMaterial; frame: THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>; core: THREE.Mesh; rings: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] } {
-  const group = new THREE.Group();
+function createProceduralVehicleBody(group: THREE.Group): THREE.Material {
   const shell = new THREE.MeshPhysicalMaterial({ color: 0x354952, roughness: 0.3, metalness: 0.76, clearcoat: 0.65, clearcoatRoughness: 0.25, transparent: true });
   const bodyGeometry = new THREE.ExtrudeGeometry(sideShape(), { depth: 1.66, bevelEnabled: true, bevelSize: 0.12, bevelThickness: 0.12, bevelSegments: 5, steps: 1, curveSegments: 16 });
   bodyGeometry.translate(0, 0, -0.83);
@@ -113,18 +113,26 @@ function createVehicle(): { group: THREE.Group; shell: THREE.MeshPhysicalMateria
     const hub = mesh(rimGeometry, rim, group, [x, -0.47, z]);
     hub.rotation.x = Math.PI / 2;
   }
+  const light = new THREE.MeshBasicMaterial({ color: 0xe3eae5, transparent: true });
+  light.userData.baseOpacity = 0.8;
+  for (const z of [-0.57, 0.57]) mesh(new THREE.BoxGeometry(0.035, 0.055, 0.33), light, group, [-2.42, 0, z]);
+  return shell;
+}
 
+function createVehicle(car?: THREE.Group) {
+  const group = new THREE.Group();
+  const paint = car && preparePreviewCar(car);
+  const shell = paint ?? createProceduralVehicleBody(group);
+  if (paint && car) group.add(car);
   const framePoints: number[] = [];
   const sides = [-0.85, 0.85];
-  const profile = [[-2.35, -0.4], [-2.4, 0.05], [-1.35, 0.4], [-0.83, 1.05], [0.65, 1.12], [1.35, 0.38], [2.4, 0.05], [2.35, -0.4], [-2.35, -0.4]];
+  const profile = paint
+    ? [[-2.35, -0.7], [-2.42, -0.32], [-1.7, -0.13], [-0.9, 0.57], [0.66, 0.59], [1.57, -0.13], [2.37, -0.27], [2.4, -0.7], [-2.35, -0.7]]
+    : [[-2.35, -0.4], [-2.4, 0.05], [-1.35, 0.4], [-0.83, 1.05], [0.65, 1.12], [1.35, 0.38], [2.4, 0.05], [2.35, -0.4], [-2.35, -0.4]];
   for (const z of sides) for (let i = 0; i < profile.length - 1; i++) framePoints.push(...profile[i]!, z, ...profile[i + 1]!, z);
   for (const x of [-1.3, 0, 1.3]) framePoints.push(x, 0.1, -0.85, x, 0.1, 0.85);
   framePoints.push(-2.3, 0, 0, 2.3, 0, 0);
   const frame = line(framePoints, lineMaterial(SIGNAL, 0.6), group, true) as THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
-  const lightMaterial = new THREE.MeshBasicMaterial({ color: 0xe3eae5, transparent: true, opacity: 0.8 });
-  lightMaterial.userData.baseOpacity = 0.8;
-  for (const z of [-0.57, 0.57]) mesh(new THREE.BoxGeometry(0.035, 0.055, 0.33), lightMaterial, group, [-2.42, 0, z]);
-
   const core = mesh(new THREE.SphereGeometry(0.13, 24, 16), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true }), group, [0, 0.16, 0]);
   const rings: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
   for (let i = 0; i < 3; i++) {
@@ -135,10 +143,27 @@ function createVehicle(): { group: THREE.Group; shell: THREE.MeshPhysicalMateria
     rings.push(ring);
   }
   group.rotation.set(0.03, -0.64, 0.02);
-  return { group, shell, frame, core, rings };
+  return { group, shell, frame, core, rings, usesPreviewCar: Boolean(paint) };
 }
 
-function createCity() {
+function routeAlongRoads() {
+  const tile = roadTileSize;
+  const corner = 0.25;
+  const point = (x: number, y: number) => new THREE.Vector3(x, y, 0.055);
+  const lowerTurn = point(-tile - corner, -tile);
+  const afterLowerTurn = point(-tile, -tile + corner);
+  const upperTurn = point(-tile, tile - corner);
+  const afterUpperTurn = point(-tile + corner, tile);
+  const path = new THREE.CurvePath<THREE.Vector3>();
+  path.add(new THREE.LineCurve3(point(-3.1 * tile, -tile), lowerTurn));
+  path.add(new THREE.QuadraticBezierCurve3(lowerTurn, point(-tile, -tile), afterLowerTurn));
+  path.add(new THREE.LineCurve3(afterLowerTurn, upperTurn));
+  path.add(new THREE.QuadraticBezierCurve3(upperTurn, point(-tile, tile), afterUpperTurn));
+  path.add(new THREE.LineCurve3(afterUpperTurn, point(2.9 * tile, tile)));
+  return path;
+}
+
+function createCity(roads?: THREE.Group) {
   const group = new THREE.Group();
   const streetPoints: number[] = [];
   // Deliberately invented city mesh. No external map tiles or real tracking data.
@@ -149,13 +174,17 @@ function createCity() {
     streetPoints.push(x, -radius, 0, x + bend, 0, 0, x + bend, 0, 0, x - 0.13, radius, 0);
     streetPoints.push(-radius, x, 0, 0, x + bend, 0, 0, x + bend, 0, radius, x + 0.13, 0);
   }
-  line(streetPoints, lineMaterial(0x51656c, 0.48), group, true);
-  const avenues: number[] = [];
-  for (let i = -1; i <= 1; i++) {
-    const offset = i * 1.2;
-    avenues.push(-3, -2.1 + offset, 0.015, 0, -0.5 + offset, 0.015, 0, -0.5 + offset, 0.015, 3, 1.2 + offset, 0.015);
+  line(streetPoints, lineMaterial(0x51656c, roads ? 0.26 : 0.48), group, true);
+  if (roads) {
+    group.add(roads);
+  } else {
+    const avenues: number[] = [];
+    for (let i = -1; i <= 1; i++) {
+      const offset = i * 1.2;
+      avenues.push(-3, -2.1 + offset, 0.015, 0, -0.5 + offset, 0.015, 0, -0.5 + offset, 0.015, 3, 1.2 + offset, 0.015);
+    }
+    line(avenues, lineMaterial(0x7f9294, 0.65), group, true);
   }
-  line(avenues, lineMaterial(0x7f9294, 0.65), group, true);
 
   const blocks = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.025), standard(0x182a32, 0.9, 0.1), 180);
   const dummy = new THREE.Object3D();
@@ -164,6 +193,7 @@ function createCity() {
     const px = x * 0.36 + 0.14;
     const py = y * 0.36 + 0.14;
     if (px * px + py * py > 9.3 || (x + y) % 7 === 0) continue;
+    if (roads && (Math.abs(Math.abs(px) - roadTileSize) < 0.36 || Math.abs(Math.abs(py) - roadTileSize) < 0.36)) continue;
     dummy.position.set(px, py, -0.04);
     dummy.scale.set(0.55 + ((x * x + y * y) % 4) * 0.17, 0.55 + ((x * x + 3 * y * y) % 5) * 0.14, 1);
     dummy.updateMatrix();
@@ -176,7 +206,7 @@ function createCity() {
     [-2.9, -1.15], [-2.1, -0.75], [-1.3, -0.3], [-0.55, 0.08],
     [0.05, 0.41], [0.07, 1.1], [0.65, 1.43], [1.38, 1.76],
   ] as const;
-  const curve = new THREE.CatmullRomCurve3(path.map(([x, y]) => new THREE.Vector3(x, y, 0.04)));
+  const curve = roads ? routeAlongRoads() : new THREE.CatmullRomCurve3(path.map(([x, y]) => new THREE.Vector3(x, y, 0.04)));
   const routePoints = curve.getSpacedPoints(120);
   const positions: number[] = [];
   const indices: number[] = [];
@@ -320,6 +350,7 @@ export type RenderStats = {
   dpr: number;
   zoomLog: number;
   renderer: string;
+  modelPreview: { car: boolean; roads: boolean };
 };
 
 export type WorldRenderer = {
@@ -332,10 +363,11 @@ export type WorldRenderer = {
   dispose(): void;
 };
 
-/** One context, a compact studio rig and editorial scale layers. No network assets. */
-export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElement, onLost: () => void): WorldRenderer | null {
+/** One context, with optional models served from this same site. */
+export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElement, onLost: () => void, showPreviewModels: boolean): Promise<WorldRenderer | null> {
   const context = canvas.getContext('webgl2', { alpha: true, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: false });
   if (!context) return null;
+  const models = showPreviewModels ? await loadPreviewModels() : {};
   const renderer = new THREE.WebGLRenderer({ canvas, context, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.setClearColor(0x071318, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -365,8 +397,9 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
   const world = new THREE.Group();
   scene.add(world);
   const device = createDevice();
-  const vehicle = createVehicle();
-  const city = createCity();
+  const vehicle = createVehicle(models.car);
+  const roads = createRoadGrid(models);
+  const city = createCity(roads);
   const globe = createGlobe();
   const brand = createBrand();
   world.add(device, vehicle.group, city.group, globe, brand);
@@ -496,6 +529,7 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
       frameTimes: [...frameTimes], renderTimes: [...renderTimes], meanFrameMs: mean,
       p95FrameMs: sorted.length ? sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.95))]! : null,
       mode: 'webgl', tier, dpr: renderer.getPixelRatio(), zoomLog: zoom.zoomLog, renderer: rendererName,
+      modelPreview: { car: vehicle.usesPreviewCar, roads: Boolean(roads) },
     };
   }
 
@@ -522,16 +556,21 @@ export function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTMLElemen
       const geometries = new Set<THREE.BufferGeometry>();
       const materials = new Set<THREE.Material>();
       const textures = new Set<THREE.Texture>();
-      scene.traverse((object) => {
+      const collect = (object: THREE.Object3D) => {
         if ('geometry' in object) geometries.add(object.geometry as THREE.BufferGeometry);
         if ('material' in object) for (const material of (Array.isArray(object.material) ? object.material : [object.material]) as THREE.Material[]) {
           materials.add(material);
           for (const value of Object.values(material)) if (value instanceof THREE.Texture) textures.add(value);
         }
-      });
+      };
+      scene.traverse(collect);
+      for (const model of Object.values(models)) model?.traverse(collect);
       geometries.forEach((geometry) => geometry.dispose());
       materials.forEach((material) => material.dispose());
-      textures.forEach((texture) => texture.dispose());
+      textures.forEach((texture) => {
+        texture.dispose();
+        if (typeof ImageBitmap !== 'undefined' && texture.image instanceof ImageBitmap) texture.image.close();
+      });
       environment.dispose();
       renderer.dispose();
       scene.clear();

@@ -15,7 +15,7 @@ Data: 02/12/2026. Escopo executado: protótipo local revisável do prompt origin
 ## Decisões e desvios
 
 - Astro 7.4.14 adotado porque a auditoria da série 6 trouxe alertas altos/críticos sem correção nessa major. TypeScript permanece 6.0.3. Auditoria após a troca: zero vulnerabilidades.
-- Rastreador, carro, mapa e globo são estudos autorais provisórios. Não foram usados modelos finais, dados OSM, Natural Earth ou textura NASA. Blender e toktx não estavam no PATH; a fase de assets finais não foi liberada.
+- Rastreador, carro, mapa e globo são estudos provisórios. A variante local testa o carro do Quaternius e duas peças de rua do Kenney sob CC0. A fase de assets finais aguarda o gate de desempenho em hardware.
 - Identidade visual provisória: azul-petróleo, neutros frios e um acento verde. Símbolo e wordmark dependem de aprovação.
 - Sem câmera automática contínua nesta etapa; renderização sob demanda reduz trabalho quando a página está parada. detect-gpu/benchmarks ainda não integrados: tier inicial conservador e medição direta, sem prometer classificação validada.
 - Sem domínio aprovado: canonical é omitido, sitemap fica sem URLs e indexação fica bloqueada. Textos jurídicos são pendências, não políticas finais.

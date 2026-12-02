@@ -1,6 +1,6 @@
 # Storyboard do protótipo local
 
-Todas as cenas usam a mesma cena Three.js e a mesma timeline pausada. O progresso de scroll avança e recua sem snap. Geometrias são autorais e provisórias; não representam o produto real, fabricante de veículo ou área de cobertura.
+Todas as cenas usam a mesma cena Three.js e a mesma timeline pausada. O progresso de scroll avança e recua sem snap. Os modelos são provisórios. A variante local inclui o carro do Quaternius e ruas do Kenney com os créditos registrados em `CREDITS.md`.
 
 | Cena | Progresso | Composição e transição | Conteúdo HTML |
 | --- | --- | --- | --- |

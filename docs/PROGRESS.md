@@ -37,3 +37,6 @@
 - O ponto vermelho segue a ponta da rota verde suavizada. As quadras ganharam tamanhos variados e a carroceria recebeu arestas mais suaves.
 - O navegador local validou ida e volta da rota, pulso com o scroll parado, pausa, parada do pulso fora do mapa e pôster correto ao ativar movimento reduzido.
 - Os quadros WebGL de integração, conexão e mapa foram regenerados em desktop e mobile. As referências de modelos estão em `CREDITS.md`.
+
+- A variante local incorpora o carro `NormalCar1` do Quaternius e dois módulos de rua do Kenney. O traçado verde segue o centro das ruas e o ponto vermelho conserva o pulso. O mapa reutiliza as peças em dois lotes, com textura compartilhada. `?modelos=procedurais` abre a comparação.
+- O build estático foi servido no Wi-Fi interno em `192.168.87.80:4173`. A regra ativa do Windows permite TCP 4173 para a sub-rede `192.168.87.0/24`, com programa, IP e interface delimitados. HTTP e WebGL foram verificados a partir do computador que hospeda a prévia pelo IP de rede. Acesso a partir de outro dispositivo ainda não foi medido.

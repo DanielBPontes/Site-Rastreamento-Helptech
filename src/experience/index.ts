@@ -214,7 +214,12 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     try {
       const { createWorldRenderer } = await import('./render/world');
       if (destroyed || reduced) return;
-      world = createWorldRenderer(canvas!, stage!, fallBack);
+      const nextWorld = await createWorldRenderer(canvas!, stage!, fallBack, query.get('modelos') !== 'procedurais');
+      if (destroyed || reduced) {
+        nextWorld?.dispose();
+        return;
+      }
+      world = nextWorld;
       if (world) {
         await world.warmup();
         if (destroyed || !world) return;

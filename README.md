@@ -80,6 +80,8 @@ Sem destino, o formulário valida os campos e informa que nenhum dado foi enviad
 
 Coloque os insumos oficiais em `briefing/marca/` e `briefing/produto/`. Fontes brutas ficam em `assets-src/`; saídas provisórias em `public/assets/provisional/`. Não edite manualmente arquivos gerados: altere o script de origem e regenere. `npm run capture` substitui os estudos de fallback por quadros do WebGL e recusa sobrescrever com fallback estático.
 
+`node scripts/prepare-model-preview.mjs` regenera o carro e as ruas da prévia a partir dos GLB versionados em `assets-src/model-preview`. Em WebGL, `?modelos=procedurais` abre a comparação com os modelos anteriores.
+
 O engine vive em `src/experience/`. As faixas das seis cenas e câmeras ficam no storyboard declarativo. Em desenvolvimento ou com `?test`, `window.__experience` permite `setProgress`, `getProgress`, `waitForIdle`, `getStats` e `getTier`. `?test&tier=0` permite revisar o modo estático. Todos os textos e links principais continuam no HTML inicial.
 
 Os mapas e modelos atuais são estudos autorais, sem representação fiel do aparelho, localização de instalação, ruas reais ou cobertura. A fase final prevê Blender headless, glTF/Meshopt, KTX2, OSM e globo; não foi liberada pelo gate de hardware. Confira créditos antes de incorporar qualquer recurso externo.
