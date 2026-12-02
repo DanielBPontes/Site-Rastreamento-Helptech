@@ -125,15 +125,6 @@ function createVehicle(car?: THREE.Group) {
   const paint = car && preparePreviewCar(car);
   const shell = paint ?? createProceduralVehicleBody(group);
   if (paint && car) group.add(car);
-  const framePoints: number[] = [];
-  const sides = [-0.85, 0.85];
-  const profile = paint
-    ? [[-2.37, -0.68], [-2.36, -0.31], [-1.46, -0.10], [-0.88, 0.68], [0.85, 0.72], [1.92, 0.05], [2.35, -0.22], [2.38, -0.62], [-2.37, -0.68]]
-    : [[-2.35, -0.4], [-2.4, 0.05], [-1.35, 0.4], [-0.83, 1.05], [0.65, 1.12], [1.35, 0.38], [2.4, 0.05], [2.35, -0.4], [-2.35, -0.4]];
-  for (const z of sides) for (let i = 0; i < profile.length - 1; i++) framePoints.push(...profile[i]!, z, ...profile[i + 1]!, z);
-  for (const x of [-1.3, 0, 1.3]) framePoints.push(x, 0.1, -0.85, x, 0.1, 0.85);
-  framePoints.push(-2.3, 0, 0, 2.3, 0, 0);
-  const frame = line(framePoints, lineMaterial(SIGNAL, 0.6), group, true) as THREE.LineSegments<THREE.BufferGeometry, THREE.LineBasicMaterial>;
   const core = mesh(new THREE.SphereGeometry(0.13, 24, 16), new THREE.MeshBasicMaterial({ color: SIGNAL, transparent: true }), group, [0, 0.16, 0]);
   const rings: THREE.Mesh<THREE.BufferGeometry, THREE.MeshBasicMaterial>[] = [];
   for (let i = 0; i < 3; i++) {
@@ -144,7 +135,7 @@ function createVehicle(car?: THREE.Group) {
     rings.push(ring);
   }
   group.rotation.set(0.03, -0.64, 0.02);
-  return { group, shell, frame, core, rings, usesPreviewCar: Boolean(paint) };
+  return { group, shell, core, rings, usesPreviewCar: Boolean(paint) };
 }
 
 function routeAlongRoads() {
@@ -514,7 +505,6 @@ export async function createWorldRenderer(canvas: HTMLCanvasElement, stage: HTML
     vehicle.group.rotation.x = carToMap * 0.7;
     fade(vehicle.group, carOpacity);
     vehicle.shell.opacity *= lerp(0.2, 1, smoothstep(0.23, 0.34, p));
-    vehicle.frame.material.opacity *= 1 - smoothstep(0.32, 0.4, p);
     vehicle.core.scale.setScalar(lerp(0.2, 1, integration));
     const signalProgress = smoothstep(0.31, 0.45, p);
     for (let i = 0; i < vehicle.rings.length; i++) {

@@ -5,7 +5,7 @@ Todas as cenas usam a mesma cena Three.js e a mesma timeline pausada. O progress
 | Cena | Progresso | Composição e transição | Conteúdo HTML |
 | --- | --- | --- | --- |
 | Dispositivo | 0–0,14 | Corpo estilizado de cantos arredondados. Enquadramento macro e luz de recorte. | Pequeno no tamanho. Gigante na proteção. |
-| Integração simbólica | 0,14–0,32 | Carro genérico surge ao redor do mesmo núcleo, no centro geométrico. Estrutura por linhas. Nenhum local de instalação real. | Tecnologia integrada à sua segurança. |
+| Integração simbólica | 0,14–0,32 | A carroceria translúcida surge ao redor do mesmo núcleo, no centro geométrico, e ganha opacidade. Nenhum local de instalação real. | Tecnologia integrada à sua segurança. |
 | Conectividade | 0,32–0,46 | Câmera orbita o veículo e o núcleo emite sinal. Leituras sem especificações numéricas. | Seu veículo. Conectado a você. |
 | Território | 0,46–0,68 | O carro dá lugar ao marcador vermelho. A rota fictícia em verde se revela em curvas enquanto o ponto acompanha a ponta do traçado e pulsa a cada 1,65 s. No modo estático, o quadro mostra o ponto e a rota com o halo fixo. | Saiba onde está. Onde esteve. Para onde vai. |
 | Planeta | 0,68–0,86 | O mapa dá lugar à Terra noturna, com costas do Natural Earth e luzes de cidades estilizadas. O globo funciona como metáfora e não indica cobertura. | Distância não precisa significar falta de controle. |
