@@ -21,7 +21,7 @@
 - Build estático de prévia passou. Build de produção bloqueia os itens e assets provisórios conforme esperado.
 - Testes unitários atuais: 16 aprovados (contato, status de conteúdo, timeline/ZoomStack). Astro Check sem erros, warnings ou hints.
 - A barra inferior ganhou uma faixa própria. Foram verificadas 14 dimensões de tela no Chrome para texto, legenda e controles, incluindo 320×480, 568×320 e 768×500. Os testes de rolagem manual, pausa e movimento reduzido passaram. O axe aprovou a página inicial no teste de navegação e encontrou um problema de contraste já presente no aviso de `/privacidade/`.
-- A rolagem automática passou a funcionar com quadros estáticos durante o carregamento ou na ausência de WebGL. Em Chrome com WebGL desativado e toque emulado, começou em 5,03 s com o pôster ainda pendente. A página Empresas foi verificada em quatro larguras, com axe em desktop e mobile simulados e acesso ao formulário no perfil Empresa.
+- A rolagem automática funciona com quadros estáticos durante o carregamento ou na ausência de WebGL. A espera foi reduzida para um segundo. A página Empresas foi verificada em quatro larguras, com axe em desktop e mobile simulados e acesso ao formulário no perfil Empresa.
 - Revisão independente levou a correções de BFCache, leitura sem JavaScript, troca dinâmica de movimento reduzido, links de capítulos e enquadramento do fallback após resize.
 - A estrutura comercial foi preparada como parte da cópia revisável; não equivale a avançar para modelos, dados geográficos ou produção finais após o gate pendente.
 

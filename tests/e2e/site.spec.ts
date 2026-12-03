@@ -7,6 +7,21 @@ async function experience(page: Page) {
   await page.evaluate(async () => { await (window as any).__experience.waitForIdle(); });
 }
 
+async function expectAutomaticScroll(page: Page, path: string) {
+  await page.addInitScript(() => {
+    window.addEventListener('scroll', function recordFirstScroll() {
+      if (window.scrollY === 0) return;
+      performance.mark('first-scroll');
+      window.removeEventListener('scroll', recordFirstScroll);
+    });
+  });
+  await page.goto(path, { waitUntil: 'domcontentloaded' });
+  const firstScroll = await page.waitForFunction(() => performance.getEntriesByName('first-scroll', 'mark')[0]?.startTime, undefined, { timeout: 4_000 });
+  const elapsed = await firstScroll.jsonValue();
+  expect(elapsed).toBeGreaterThanOrEqual(995);
+  expect(elapsed).toBeLessThan(3_000);
+}
+
 async function assertChapterTargets(page: Page) {
   const chapters = page.getByRole('navigation', { name: 'Capítulos da experiência' }).locator('a');
   for (const chapter of await chapters.all()) {
@@ -104,17 +119,10 @@ test('os capítulos ficam dentro da janela e abaixo do texto em telas compactas'
   }
 });
 
-test('a reprodução começa após cinco segundos e para com o controle de pausa', async ({ page }) => {
-  await page.goto('/?test');
+test('a reprodução começa após um segundo e para com o controle de pausa', async ({ page }) => {
+  await expectAutomaticScroll(page, '/?test');
   await experience(page);
   expect(await page.evaluate(() => window.__experience!.getTier())).toBeGreaterThan(0);
-  const firstScrollTime = await page.evaluate(() => {
-    if (window.scrollY > 0) return performance.now();
-    return new Promise<number>(resolve => {
-      window.addEventListener('scroll', () => resolve(performance.now()), { once: true });
-    });
-  });
-  expect(firstScrollTime).toBeGreaterThanOrEqual(4_995);
   await expect.poll(() => page.evaluate(() => window.__experience!.getProgress())).toBeGreaterThan(.02);
   await page.getByRole('button', { name: 'Pausar experiência 3D' }).click();
   const stoppedAt = await page.evaluate(() => window.scrollY);
@@ -123,16 +131,9 @@ test('a reprodução começa após cinco segundos e para com o controle de pausa
 });
 
 test('a rolagem automática inicia e pode ser pausada sem WebGL', async ({ page }) => {
-  await page.goto('/?test&no-webgl');
+  await expectAutomaticScroll(page, '/?test&no-webgl');
   await experience(page);
   expect(await page.evaluate(() => window.__experience!.getTier())).toBe(0);
-  const firstScrollTime = await page.evaluate(() => {
-    if (window.scrollY > 0) return performance.now();
-    return new Promise<number>(resolve => {
-      window.addEventListener('scroll', () => resolve(performance.now()), { once: true });
-    });
-  });
-  expect(firstScrollTime).toBeGreaterThanOrEqual(4_995);
   await page.getByRole('button', { name: 'Pausar rolagem automática' }).click();
   const stoppedAt = await page.evaluate(() => window.scrollY);
   await page.waitForTimeout(400);

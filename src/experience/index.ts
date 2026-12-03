@@ -20,7 +20,7 @@ function chapterProgress(scene: SceneDefinition): number {
   return scene.id === 'cena-6' ? 0.96 : scene.start + (scene.start ? 0.022 : 0);
 }
 
-const autoplayDelayMs = 5_000;
+const autoplayDelayMs = 1_000;
 const autoplayDurationSeconds = 30;
 
 /** Mount once. The returned teardown owns every listener, observer and GPU resource. */
