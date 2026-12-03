@@ -15,7 +15,7 @@ Todas as cenas usam a mesma cena Three.js e a mesma timeline pausada. O progress
 
 Desktop: palco de cerca de 700svh, com texto à esquerda e objeto à direita. Mobile: cerca de 450svh, com objeto acima do texto e câmera mais distante. O rodapé dos capítulos ocupa uma faixa própria e pode quebrar em duas linhas nas telas estreitas. A sobreposição intencional entre cenas ocupa de 2% a 4% do progresso.
 
-Na entrada pelo topo, a experiência começa assim que a página é inicializada e avança por 25 segundos até a última cena usando a rolagem nativa. A reprodução funciona com a cena 3D e com os quadros estáticos, inclusive durante o carregamento do 3D. O botão de pausa permite pausar e retomar. A rolagem manual encerra a reprodução automática. Links diretos e movimento reduzido preservam o controle manual desde o início.
+Na entrada pelo topo, a experiência começa assim que a página é inicializada e avança por 15 segundos até a última cena usando a rolagem nativa. A reprodução funciona com a cena 3D e com os quadros estáticos, inclusive durante o carregamento do 3D. O botão de pausa permite pausar e retomar. A rolagem manual encerra a reprodução automática. Links diretos e movimento reduzido preservam o controle manual desde o início.
 
 ## Validação prevista
 
