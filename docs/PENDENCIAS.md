@@ -10,7 +10,7 @@ Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
 - Domínio definitivo, cidade-base e opção de analytics.
 - Validar desempenho em hardware e aparelhos móveis reais antes de assets finais.
 
-## Conteúdo provisório (63)
+## Conteúdo provisório (74)
 
 - `content.brand.wordmark`: Validar aplicação da marca no site comercial.
 - `content.brand.descriptor`: Aprovar descritor da marca.
@@ -36,6 +36,17 @@ Esta cópia é uma prévia local. A publicação de produção fica bloqueada.
 - `content.audience.personalBody`: Confirmar processo de atendimento e condições comerciais.
 - `content.audience.businessTitle`: Aprovar posicionamento para empresas e frotas.
 - `content.audience.businessBody`: Confirmar oferta para frotas e funcionalidades disponíveis.
+- `content.businessPage.title`: Aprovar o posicionamento comercial da página Empresas.
+- `content.businessPage.intro`: Aprovar a apresentação comercial para frotas.
+- `content.businessPage.proposalLink`: Aprovar o convite comercial e configurar o destino dos contatos.
+- `content.businessPage.contextTitle`: Aprovar instruções do fluxo de proposta para empresas.
+- `content.businessPage.context.0.title`: Aprovar orientação inicial sobre a frota.
+- `content.businessPage.context.0.body`: Confirmar que a orientação reflete o processo de contato.
+- `content.businessPage.context.1.title`: Aprovar orientação sobre a cidade informada no contato.
+- `content.businessPage.context.1.body`: Aprovar instrução sem inferir disponibilidade de cobertura.
+- `content.businessPage.context.2.title`: Aprovar orientação para descrever a necessidade da empresa.
+- `content.businessPage.context.2.body`: Aprovar a orientação sem prometer funcionalidades.
+- `content.businessPage.contactTitle`: Aprovar a chamada para o formulário de empresas.
 - `content.plans.title`: Enviar planos, condições, preços aprovados ou instrução para não publicar valores.
 - `content.plans.body`: Aprovar processo comercial e configurar recebimento de propostas.
 - `content.contact.title`: Aprovar chamada de contato e configurar canais comerciais.

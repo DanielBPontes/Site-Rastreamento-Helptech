@@ -55,14 +55,15 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   let loading = false;
   let stopLenis: (() => void) | undefined;
   let lenisRequest = 0;
-  let autoplayAvailable = !forcedStatic && !reduced && !document.hidden && !location.hash && window.scrollY === 0;
+  let autoplayAvailable = !reduced && !location.hash && window.scrollY === 0;
   let autoplayTimer = 0;
   let autoplay: gsap.core.Tween | undefined;
   let autoplayScrollY = window.scrollY;
   const state = { progress: 0 };
 
   function syncMode(): void {
-    const staticMode = !world || forcedStatic || reduced || paused;
+    const has3D = Boolean(world && !loading);
+    const staticMode = !has3D || reduced || paused;
     root.dataset.mode = reduced ? 'reduced' : staticMode ? 'static' : 'webgl';
     root.dataset.paused = String(paused);
     canvas!.style.opacity = staticMode ? '0' : '1';
@@ -70,22 +71,24 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     if (modeLabel) modeLabel.textContent = reduced ? 'Movimento reduzido' : staticMode ? 'Modo estático' : 'Experiência 3D';
     if (pauseButton) {
       pauseButton.setAttribute('aria-pressed', String(paused));
-      pauseButton.disabled = reduced || !world;
-      pauseButton.setAttribute('aria-label', paused ? 'Retomar experiência 3D' : 'Pausar experiência 3D');
-      pauseButton.title = paused ? 'Retomar 3D' : 'Pausar 3D';
+      pauseButton.disabled = reduced || (!has3D && !autoplayAvailable && !autoplay);
+      const action = paused ? 'Retomar' : 'Pausar';
+      const target = has3D ? 'experiência 3D' : 'rolagem automática';
+      pauseButton.setAttribute('aria-label', `${action} ${target}`);
+      pauseButton.title = `${action} ${target}`;
       pauseButton.innerHTML = `<svg viewBox="0 0 16 16" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="${paused ? 'M5 3 13 8 5 13Z' : 'M4 3h2v10H4zm6 0h2v10h-2z'}"/></svg>`;
     }
   }
 
   function render(): void {
     pendingFrame = 0;
-    if (destroyed || !world || !inView || document.hidden || reduced || paused) return;
+    if (destroyed || !world || loading || !inView || document.hidden || reduced || paused) return;
     world.update(state.progress, mobile);
     if (world.render(!manualControl) || autoplay) requestRender();
   }
 
   function requestRender(): void {
-    if (!pendingFrame && world && inView && !document.hidden && !reduced && !paused) pendingFrame = requestAnimationFrame(render);
+    if (!pendingFrame && world && !loading && inView && !document.hidden && !reduced && !paused) pendingFrame = requestAnimationFrame(render);
   }
 
   function syncHUD(): void {
@@ -138,16 +141,30 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     onRefresh: syncHUD,
   });
 
-  function stopAutoplay(): void {
-    autoplayAvailable = false;
+  function clearAutoplayTimer(): void {
     window.clearTimeout(autoplayTimer);
     autoplayTimer = 0;
+  }
+
+  function stopAutoplay(): void {
+    if (!autoplayAvailable && !autoplay) return;
+    autoplayAvailable = false;
+    clearAutoplayTimer();
     autoplay?.kill();
     autoplay = undefined;
+    if (!destroyed) syncMode();
+  }
+
+  function scheduleAutoplay(delay = autoplayDelayMs): void {
+    if (!autoplayAvailable || autoplayTimer || paused || document.hidden) return;
+    autoplayTimer = window.setTimeout(() => {
+      autoplayTimer = 0;
+      startAutoplay();
+    }, delay);
   }
 
   function startAutoplay(): void {
-    if (!autoplayAvailable || autoplayTimer || !world || loading || paused || document.hidden || window.scrollY !== 0) return;
+    if (!autoplayAvailable || reduced || paused || document.hidden || window.scrollY !== 0) return;
     autoplayAvailable = false;
     const playback = { progress: 0 };
     autoplay = gsap.to(playback, {
@@ -160,8 +177,9 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
         window.scrollTo({ top, behavior: 'instant' });
         autoplayScrollY = window.scrollY;
       },
-      onComplete: () => { autoplay = undefined; },
+      onComplete: () => { autoplay = undefined; syncMode(); },
     });
+    syncMode();
     requestRender();
   }
 
@@ -169,12 +187,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     if ((autoplayAvailable || autoplay) && window.scrollY !== (autoplay ? autoplayScrollY : 0)) stopAutoplay();
   };
   window.addEventListener('scroll', cancelOnScroll, { passive: true });
-  if (autoplayAvailable) {
-    autoplayTimer = window.setTimeout(() => {
-      autoplayTimer = 0;
-      startAutoplay();
-    }, Math.max(0, autoplayDelayMs - performance.now()));
-  }
+  scheduleAutoplay(Math.max(0, autoplayDelayMs - performance.now()));
 
   const observer = new IntersectionObserver(([entry]) => {
     inView = Boolean(entry?.isIntersecting);
@@ -186,9 +199,14 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   resizeObserver.observe(stage);
   const visibility = (): void => {
     if (document.hidden) {
-      stopAutoplay();
+      clearAutoplayTimer();
+      autoplay?.pause();
       if (pendingFrame) { cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
-    } else requestRender();
+      return;
+    }
+    if (!paused) autoplay?.resume();
+    scheduleAutoplay();
+    requestRender();
   };
   document.addEventListener('visibilitychange', visibility);
 
@@ -214,7 +232,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) releaseControl();
   };
   window.addEventListener('wheel', releaseControl, { passive: true });
-  window.addEventListener('touchstart', releaseControl, { passive: true });
+  window.addEventListener('touchmove', releaseControl, { passive: true });
   window.addEventListener('keydown', releaseOnKey);
   const chapterListeners = chapters.map((chapter) => {
     const handler = (event: MouseEvent): void => {
@@ -230,8 +248,14 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     return { chapter, handler };
   });
   const togglePause = (): void => {
-    stopAutoplay();
     paused = !paused;
+    if (paused) {
+      clearAutoplayTimer();
+      autoplay?.pause();
+    } else if (!document.hidden) {
+      autoplay?.resume();
+      scheduleAutoplay();
+    }
     syncMode();
     requestRender();
   };
@@ -262,7 +286,6 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   window.addEventListener('pageshow', restorePage);
 
   function fallBack(): void {
-    stopAutoplay();
     if (pendingFrame) { cancelAnimationFrame(pendingFrame); pendingFrame = 0; }
     world?.dispose();
     world = null;
@@ -284,15 +307,19 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
       if (world) {
         await world.warmup();
         if (destroyed || !world) return;
-        world.update(state.progress, mobile);
-        world.render();
+        if (inView && !document.hidden && !reduced && !paused) {
+          world.update(state.progress, mobile);
+          world.render();
+        }
       }
-      syncMode();
     } catch (error) {
       // The static narrative stays usable even if context creation or import fails.
       if (import.meta.env.DEV) console.warn('Experiência 3D indisponível; usando quadros estáticos.', error);
       fallBack();
-    } finally { loading = false; }
+    } finally {
+      loading = false;
+      if (!destroyed) { syncMode(); requestRender(); }
+    }
   }
   const reducedChange = (): void => {
     reduced = reduceMedia.matches;
@@ -333,7 +360,6 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
   root.dataset.enhanced = 'true';
   ScrollTrigger.refresh();
   scrollToHash();
-  startAutoplay();
   if (import.meta.env.DEV || query.has('test')) {
     window.__experience = {
       setProgress(progress) {
@@ -371,7 +397,7 @@ export async function mountExperience(root: HTMLElement): Promise<() => void> {
     window.removeEventListener('pageshow', restorePage);
     window.removeEventListener('scroll', cancelOnScroll);
     window.removeEventListener('wheel', releaseControl);
-    window.removeEventListener('touchstart', releaseControl);
+    window.removeEventListener('touchmove', releaseControl);
     window.removeEventListener('keydown', releaseOnKey);
     chapterListeners.forEach(({ chapter, handler }) => chapter.removeEventListener('click', handler));
     pauseButton?.removeEventListener('click', togglePause);

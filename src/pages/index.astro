@@ -52,7 +52,7 @@ const chapters = ['O dispositivo', 'A integração', 'A conexão', 'O percurso',
         window.addEventListener('pagehide',teardown);
       }catch(error){console.error('Não foi possível iniciar a experiência.',error);root.dataset.mode='static';}
     };
-    if(document.readyState==='complete') void boot(); else window.addEventListener('load',()=>void boot(),{once:true});
+    void boot();
   }
 </script>
 <noscript><style>.experience{height:auto!important}.experience-stage{display:block!important;height:auto!important;position:relative!important;padding:140px 0 0}.scene-content{display:block!important;position:relative!important;left:auto!important;top:auto!important;transform:none!important;padding:40px 24px}.scene-copy{position:relative!important;opacity:1!important;visibility:visible!important;padding-bottom:50px}.scene-copy h2{font-size:2.5rem}.experience-poster,.experience-canvas,.experience-bottom,.object-caption,.experience-heading{display:none!important}.scene-actions{display:none!important}</style></noscript>

@@ -122,6 +122,25 @@ test('a reprodução começa após cinco segundos e para com o controle de pausa
   expect(await page.evaluate(() => window.scrollY)).toBe(stoppedAt);
 });
 
+test('a rolagem automática inicia e pode ser pausada sem WebGL', async ({ page }) => {
+  await page.goto('/?test&no-webgl');
+  await experience(page);
+  expect(await page.evaluate(() => window.__experience!.getTier())).toBe(0);
+  const firstScrollTime = await page.evaluate(() => {
+    if (window.scrollY > 0) return performance.now();
+    return new Promise<number>(resolve => {
+      window.addEventListener('scroll', () => resolve(performance.now()), { once: true });
+    });
+  });
+  expect(firstScrollTime).toBeGreaterThanOrEqual(4_995);
+  await page.getByRole('button', { name: 'Pausar rolagem automática' }).click();
+  const stoppedAt = await page.evaluate(() => window.scrollY);
+  await page.waitForTimeout(400);
+  expect(await page.evaluate(() => window.scrollY)).toBe(stoppedAt);
+  await page.getByRole('button', { name: 'Retomar rolagem automática' }).click();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(stoppedAt);
+});
+
 test('tier zero mantém narrativa e navegação por teclado', async ({ page }) => {
   await page.goto('/?test&tier=0');
   await experience(page);

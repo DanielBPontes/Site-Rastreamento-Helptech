@@ -25,6 +25,22 @@
     "businessTitle": { "value": "Para a sua operação.", "status": "provisorio", "nota": "Aprovar posicionamento para empresas e frotas." },
     "businessBody": { "value": "Sua operação merece uma conversa dedicada. Compartilhe o perfil da frota e as necessidades da sua empresa para avaliar a proposta.", "status": "provisorio", "nota": "Confirmar oferta para frotas e funcionalidades disponíveis." }
   },
+  "businessPage": {
+    "title": { "value": "Rastreamento para frotas", "status": "provisorio", "nota": "Aprovar o posicionamento comercial da página Empresas." },
+    "intro": { "value": "Conte como sua frota opera e o que sua empresa precisa acompanhar. Assim, a conversa começa com o que importa para a sua operação.", "status": "provisorio", "nota": "Aprovar a apresentação comercial para frotas." },
+    "proposalLink": { "value": "Conversar sobre minha frota", "status": "provisorio", "nota": "Aprovar o convite comercial e configurar o destino dos contatos." },
+    "detailsLink": { "value": "Ver o que informar", "status": "confirmado" },
+    "figureCaption": { "value": "Simulação ilustrativa", "status": "confirmado" },
+    "contextTitle": { "value": "O que informar na proposta", "status": "provisorio", "nota": "Aprovar instruções do fluxo de proposta para empresas." },
+    "context": [
+      { "title": { "value": "Tamanho da frota", "status": "provisorio", "nota": "Aprovar orientação inicial sobre a frota." }, "body": { "value": "Informe quantos veículos fazem parte da operação. Se precisar, detalhe na mensagem quais deles quer acompanhar.", "status": "provisorio", "nota": "Confirmar que a orientação reflete o processo de contato." } },
+      { "title": { "value": "Cidade de operação", "status": "provisorio", "nota": "Aprovar orientação sobre a cidade informada no contato." }, "body": { "value": "Informe a cidade-base da frota. Se os veículos circulam por outras regiões, descreva esse trajeto na mensagem.", "status": "provisorio", "nota": "Aprovar instrução sem inferir disponibilidade de cobertura." } },
+      { "title": { "value": "O que você precisa acompanhar", "status": "provisorio", "nota": "Aprovar orientação para descrever a necessidade da empresa." }, "body": { "value": "Explique o que motivou a busca por rastreamento e quais são as prioridades da sua operação.", "status": "provisorio", "nota": "Aprovar a orientação sem prometer funcionalidades." } }
+    ],
+    "contactTitle": { "value": "Proposta para sua empresa", "status": "provisorio", "nota": "Aprovar a chamada para o formulário de empresas." },
+    "contactBody": { "value": "O formulário já abre no perfil Empresa, com campo para o número de veículos.", "status": "confirmado" },
+    "contactLink": { "value": "Abrir formulário", "status": "confirmado" }
+  },
   "plans": {
     "title": { "value": "Planos sob consulta.", "status": "provisorio", "nota": "Enviar planos, condições, preços aprovados ou instrução para não publicar valores." },
     "body": { "value": "Comece pelo que você precisa. Informe se procura uma solução para seu veículo ou para a sua empresa e solicite uma proposta.", "status": "provisorio", "nota": "Aprovar processo comercial e configurar recebimento de propostas." }
