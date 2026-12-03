@@ -70,7 +70,7 @@ As 22 capturas ficam em `docs/screenshots/chromium/` e `docs/screenshots/mobile/
 
 ## Reprodução automática na prévia interna
 
-Uma passagem completa em Chrome headless, 1440×900, Intel UHD 630, levou 30,02 s entre o início da rolagem e a marca. Nas seis amostras da janela móvel de quadros, a média ficou entre 60,0 e 60,1 FPS e o percentil 95 entre 17,0 e 17,4 ms. O resultado se refere a essa máquina e execução. A medição em celulares reais continua pendente.
+Na configuração anterior de 30 segundos, uma passagem completa em Chrome headless, 1440×900, Intel UHD 630, levou 30,02 s entre o início da rolagem e a marca. Nas seis amostras da janela móvel de quadros, a média ficou entre 60,0 e 60,1 FPS e o percentil 95 entre 17,0 e 17,4 ms. Com o início imediato e a duração reduzida, uma nova passagem levou 25,03 s. A medição em celulares reais continua pendente.
 
 ## Lighthouse
 

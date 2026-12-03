@@ -11,15 +11,15 @@ async function expectAutomaticScroll(page: Page, path: string) {
   await page.addInitScript(() => {
     window.addEventListener('scroll', function recordFirstScroll() {
       if (window.scrollY === 0) return;
-      performance.mark('first-scroll');
+      const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming;
+      performance.measure('first-scroll', { start: navigation.domInteractive, end: performance.now() });
       window.removeEventListener('scroll', recordFirstScroll);
     });
   });
   await page.goto(path, { waitUntil: 'domcontentloaded' });
-  const firstScroll = await page.waitForFunction(() => performance.getEntriesByName('first-scroll', 'mark')[0]?.startTime, undefined, { timeout: 4_000 });
+  const firstScroll = await page.waitForFunction(() => performance.getEntriesByName('first-scroll', 'measure')[0]?.duration, undefined, { timeout: 4_000 });
   const elapsed = await firstScroll.jsonValue();
-  expect(elapsed).toBeGreaterThanOrEqual(995);
-  expect(elapsed).toBeLessThan(3_000);
+  expect(elapsed).toBeLessThan(750);
 }
 
 async function assertChapterTargets(page: Page) {
@@ -119,7 +119,7 @@ test('os capítulos ficam dentro da janela e abaixo do texto em telas compactas'
   }
 });
 
-test('a reprodução começa após um segundo e para com o controle de pausa', async ({ page }) => {
+test('a reprodução começa ao abrir a página e para com o controle de pausa', async ({ page }) => {
   await expectAutomaticScroll(page, '/?test');
   await experience(page);
   expect(await page.evaluate(() => window.__experience!.getTier())).toBeGreaterThan(0);
